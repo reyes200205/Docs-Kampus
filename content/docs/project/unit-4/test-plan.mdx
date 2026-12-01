@@ -50,7 +50,7 @@ Las pruebas automáticas nunca tocan servicios reales: el correo va a un buzón 
 
 ## Criterios de aceptación
 
-**Para fusionar un PR** (los revisa GitHub y la regla de la rama):
+**Para fusionar un PR del backend.** **[Nuevo]** GitHub obliga a cumplir las pruebas, el formato, las migraciones, `composer audit` y el contrato OpenAPI (todo va en el check *Formato y pruebas*), y la aprobación. La convención de commits tiene su propio check, que se revisa pero no bloquea, y lo demás se revisa a mano en el PR. En la documentación y la app, GitHub no exige estos criterios todavía ([Reglas de GitHub en cada repositorio](/docs/development/git-workflow#reglas-de-github-en-cada-repositorio)):
 
 - Pasan **todas** las pruebas (`php artisan test`), el formato (`pint --test`), las migraciones contra PostgreSQL y `composer audit`.
 - Todos los commits siguen la convención.

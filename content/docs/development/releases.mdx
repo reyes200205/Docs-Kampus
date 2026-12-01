@@ -52,7 +52,8 @@ Usa **"Create a merge commit"** en el PR de `develop` a `main`, no "Squash". Con
 
 Una sola vez, en *Settings* del repositorio:
 
-- **Branches → Branch protection** para `main` y `develop`: requerir PR, al menos una aprobación y que pasen los checks *Convención de commits* (y en `main`, *Vista previa de la versión*).
+- **Rules → Rulesets** para `main` y `develop`: requerir PR, al menos una aprobación y que pase la CI. **[Nuevo]** Hoy solo el backend exige la aprobación y un check (*Formato y pruebas*); la documentación y la app piden PR, pero 0 aprobaciones. El detalle está en [Reglas de GitHub en cada repositorio](/docs/development/git-workflow#reglas-de-github-en-cada-repositorio).
+- **General → Pull Requests → Always suggest updating pull request branches** (backend, desde el 27 nov), para que aparezca el botón **"Update branch"** cuando un PR se queda atrás de `develop`.
 - **Actions → General → Workflow permissions**: *Read and write permissions*, para que el workflow pueda crear tags, releases y comentarios.
 - **Secrets → Actions** (solo `docs-kampus`): `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID` para el despliegue. Sin ellos se publica la versión pero no se despliega el sitio.
 

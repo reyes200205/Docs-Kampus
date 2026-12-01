@@ -16,6 +16,26 @@ description: "Ramas del proyecto y cómo se integra el trabajo."
   **Nadie hace push directo a `main` ni a `develop`.** Todo entra por pull request con la revisión de al menos otro integrante.
 </Callout>
 
+## Reglas de GitHub en cada repositorio
+
+**[Nuevo]** Las ramas `main` y `develop` de los tres repositorios tienen una regla (*ruleset*) de GitHub que impide el push directo, el `push --force` y borrarlas. Lo que cambia entre repositorios es cuánto obliga GitHub a cumplir la revisión. Esta es la configuración real al 30 de noviembre:
+
+| Repositorio | Pide PR | Aprobaciones que exige | Si cambia el código después de aprobar | Check que tiene que pasar |
+| --- | :---: | :---: | --- | --- |
+| [backend-kampus](https://github.com/WilbertDevMx/backend-kampus) | Sí | **1** | Se descarta la aprobación | Formato y pruebas |
+| [Docs-Kampus](https://github.com/reyes200205/Docs-Kampus) | Sí | 0 | — | Ninguno obligatorio |
+| [Frontend-Kampus](https://github.com/reyes200205/Frontend-Kampus) | Sí | 0 | Se descarta la aprobación | Ninguno obligatorio |
+
+En el backend, GitHub no deja fusionar sin la aprobación de otra persona ni con la CI en rojo. En la documentación y en la app, la revisión es un acuerdo del equipo, pero GitHub no la exige. Por eso se cumplió mucho menos. Estos son los PR fusionados al 30 de noviembre, sin contar los de Dependabot:
+
+| Repositorio | PR fusionados | Con aprobación de otra persona |
+| --- | :---: | :---: |
+| Backend | 62 | 59 (95 %) |
+| Documentación | 64 | 3 (5 %) |
+| App | 46 | 16 (35 %) |
+
+**Decisión para lo que sigue:** subir a 1 aprobación las reglas de la documentación y de la app, como en el backend. Lo cambia quien administra esos repositorios, en *Settings → Rules → Rulesets*.
+
 ## Empezar una tarea
 
 ```bash
