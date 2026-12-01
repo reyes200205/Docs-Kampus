@@ -5,7 +5,9 @@ description: "Cómo usar Kampus, con capturas de cada pantalla: crear la cuenta,
 
 **[Nuevo]** Kampus es una app para conocer a otros estudiantes de la UTT, la UAdeC y el Tecnológico de la Laguna. Funciona en el navegador y en el celular (Android e iOS con Expo Go). Este manual sigue el orden en que una persona usa la app por primera vez.
 
-**[Nuevo]** Actualizado el 1 de diciembre con lo que el equipo de app fusionó del 29 de noviembre al 1 de diciembre, incluidas las correcciones de las [pruebas de usabilidad](/docs/project/unit-4/usability-tests): la info del match con bloquear y reportar, Bloqueados, Sesiones activas, la eliminación de la cuenta, la ubicación en el chat y las secciones Reportes y Usuarios del panel. Las capturas son de `app.kodev.online` con la cuenta de demostración, en tamaño de celular y en modo oscuro. Se tomaron el 30 de noviembre, antes de esas correcciones: en Registro, Inicio de sesión, Recuperar contraseña, Seguridad y Bloqueados todavía se ve el texto anterior.
+**[Nuevo]** Actualizado el 30 de noviembre con lo que el equipo de app fusionó del 29 al 30 de noviembre: la info del match con bloquear y reportar, Bloqueados, Sesiones activas, la eliminación de la cuenta, la ubicación en el chat y las secciones Reportes y Usuarios del panel. Las capturas son de `app.kodev.online` con la cuenta de demostración, en tamaño de celular y en modo oscuro.
+
+**[Nuevo]** También incluye las correcciones de las [pruebas de usabilidad](/docs/project/unit-4/usability-tests) (Frontend #47) y eliminar cuentas desde el panel (Frontend #46). Las capturas de Registro, Seguridad y Bloqueados son de antes de esas correcciones.
 
 ## Dónde entrar
 
@@ -14,7 +16,7 @@ description: "Cómo usar Kampus, con capturas de cada pantalla: crear la cuenta,
 | Pruebas | `https://app.kodev.online` | Probar la app con los estudiantes de demostración |
 | Celular | Expo Go, con el código QR del equipo de app | Probar en Android o iOS ([Instalación de la app](/docs/mobile/installation)) |
 
-**[Nuevo]** En el navegador puedes recargar cualquier pantalla o abrir un enlace directo (por ejemplo al aviso de privacidad): desde el 1 de diciembre ya no sale el error 404 que había antes (DEF-42).
+**[Nuevo]** En el navegador puedes recargar cualquier pantalla o abrir directo un enlace, como `https://app.kodev.online/chats`; la sesión sigue abierta. Antes eso daba un error 404 (DEF-42, corregido en Frontend #47).
 
 ### Cuenta de prueba
 
@@ -35,9 +37,11 @@ Los correos de demostración usan el dominio `demo.kampus.test`, que nunca recib
 3. Marca **Acepto el Aviso de privacidad** y **Acepto las Normas de comunidad**. Cada enlace abre su documento. Luego toca **Registrarse**.
 4. Abre el correo de verificación y toca el enlace. Sin verificar el correo no puedes entrar.
 
+**[Nuevo]** Por ahora el correo de verificación llega en inglés ("Verify your email address") y el botón **Reenviar correo** de la app todavía no envía otro (DEF-47 y DEF-48). Si no te llegó, revisa la carpeta de spam.
+
 Solo se aceptan los dominios de las tres universidades (por ejemplo `@uttcampus.edu.mx` en la UTT). Con otro correo, la app te dice que el dominio no es válido.
 
-**[Nuevo]** Debajo del campo de la contraseña aparecen las tres reglas (8 caracteres, mayúscula y minúscula, y un número), y cada una se marca en verde al cumplirse. El registro también lista los dominios aceptados de cada universidad.
+**[Nuevo]** Bajo el campo de la contraseña están sus tres reglas: **mínimo 8 caracteres**, **una mayúscula y una minúscula** y **al menos un número**. Cada una se marca en verde cuando la cumples, y si falta alguna la app te avisa antes de enviar el registro. El ejemplo del correo es `matricula@uttcampus.edu.mx`, y abajo del campo están los dominios de las tres universidades: `@uttcampus.edu.mx` (UTT), `@uadec.edu.mx` (UAdeC) y `@correo.itlalaguna.edu.mx` (Tecnológico de la Laguna).
 
 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: '1rem', margin: '1.5rem 0' }}>
   <figure style={{ margin: 0 }}>
@@ -97,12 +101,12 @@ Desde **Perfil → Editar** puedes cambiar todo después, también el nombre. La
 
 **Para ti** muestra estudiantes, uno a la vez, empezando por quienes tienen más intereses en común contigo. Arriba de la foto dice cuántos intereses comparten.
 
-- Toca la flecha hacia arriba (**Ver perfil completo**) para ver fotos, carrera, semestre, universidad e intereses.
+- Toca la flecha hacia arriba (**Ver perfil completo**) para ver fotos, carrera, semestre, universidad e intereses. **[Nuevo]** Hasta abajo del perfil completo está **Reportar a …**, por si el perfil es falso o inapropiado, sin tener que hacer match.
 - **Me interesa** (el botón amarillo con el pulgar) o deslizar a la derecha: te interesa conocer a esa persona.
 - **Pasar** (la X roja) o deslizar a la izquierda: pasar.
 - **Filtros** (arriba a la derecha): universidad, carrera e intereses.
 
-Si las dos personas se dan "Me interesa", aparece **¡Es un match!**. **[Nuevo]** Toca **Enviar mensaje** para abrir la conversación con esa persona, o **Seguir descubriendo**.
+Si las dos personas se dan "Me interesa", aparece **¡Es un match!** y ya pueden chatear. **[Nuevo]** El botón **Enviar mensaje** abre directo la conversación para que escribas el primer mensaje; **Seguir descubriendo** cierra el aviso.
 
 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: '1rem', margin: '1.5rem 0' }}>
   <figure style={{ margin: 0 }}>
@@ -182,7 +186,7 @@ Hasta abajo, en rojo, están las opciones para bloquear y reportar.
 
 ## 6. Bloquear y reportar
 
-**[Nuevo]** Las dos opciones están al final de la **Info. del match**. Reportar también está en el perfil completo de alguien en Descubrir o en Cerca de ti, sin necesidad de hacer match.
+**[Nuevo]** Las dos opciones están al final de la **Info. del match**. **Reportar** también está al final del perfil completo en Descubrir y en Cerca de ti, para reportar a alguien con quien no tienes match.
 
 **Bloquear:** la app pide confirmar. El match y el chat desaparecen para los dos, y esa persona ya no puede escribirte ni llamarte, ni te ve en Descubrir ni en Cerca de ti.
 
@@ -191,11 +195,11 @@ Hasta abajo, en rojo, están las opciones para bloquear y reportar.
 1. Elige el motivo: **Acoso**, **Perfil falso**, **Contenido inapropiado**, **Spam** u **Otro**.
 2. Agrega un detalle en **¿Qué pasó?**. Con "Otro" es obligatorio.
 3. La casilla **Bloquear también** viene marcada. Déjala así si no quieres volver a ver a esa persona.
-4. Toca **Reportar**. La conversación se manda como evidencia para que un moderador la revise. A la otra persona no se le avisa.
+4. Toca **Reportar**. Si lo reportas desde el chat, la conversación se manda como evidencia para que un moderador la revise. A la otra persona no se le avisa.
 
 Si ya tienes un reporte en revisión sobre esa persona, la app te avisa en lugar de crear otro.
 
-**Desbloquear:** en **Perfil → Seguridad → Personas bloqueadas** (sección **Bloqueos**) ves a quién bloqueaste, con su foto, su universidad y la fecha. Toca a una persona y confirma para desbloquearla. Si tenían match, el chat regresa a Chats.
+**Desbloquear:** en **Perfil → Seguridad → Bloqueos → Personas bloqueadas** ves a quién bloqueaste, con su foto, su universidad y la fecha. Toca a una persona y confirma para desbloquearla. Si tenían match, el chat regresa a Chats.
 
 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: '1rem', margin: '1.5rem 0' }}>
   <figure style={{ margin: 0 }}>
@@ -204,7 +208,7 @@ Si ya tienes un reporte en revisión sobre esa persona, la app te avisa en lugar
   </figure>
   <figure style={{ margin: 0 }}>
     <img src="/docs/project/manual/19-bloqueados.webp" width={390} height={844} alt="Pantalla Bloqueados vacía con el texto No has bloqueado a nadie y cómo bloquear a alguien" style={{ width: '100%', height: 'auto', borderRadius: '12px', margin: 0 }} />
-    <figcaption style={{ fontSize: '0.85rem', marginTop: '0.5rem' }}>Bloqueados</figcaption>
+    <figcaption style={{ fontSize: '0.85rem', marginTop: '0.5rem' }}>Personas bloqueadas (antes se llamaba Bloqueados)</figcaption>
   </figure>
 </div>
 
@@ -300,14 +304,16 @@ Las cuentas de staff no tienen perfil social ni hacen videollamadas: al entrar v
 | --- | --- | --- |
 | **Grupos** | Aprueba o rechaza, con motivo, los grupos pendientes de su universidad, y crea grupos oficiales con portada | Lo mismo, en todas las universidades |
 | **[Nuevo]** **Reportes** | Revisa los reportes de estudiantes de su universidad. Los resuelve, y en el mismo paso puede suspender la cuenta reportada, o los descarta | Lo mismo, en todas las universidades |
-| **[Nuevo]** **Usuarios** | Consulta a los estudiantes de su universidad y cuántos reportes tienen. Para suspender una cuenta elige el reporte pendiente que lo justifica | Consulta todas las cuentas. Suspende con motivo y la suspensión cierra las sesiones activas |
+| **[Nuevo]** **Usuarios** | Consulta a los estudiantes de su universidad y cuántos reportes tienen. Para suspender o eliminar una cuenta necesita un reporte pendiente que lo justifique | Consulta todas las cuentas. Suspende con motivo y la suspensión cierra las sesiones activas. También elimina cuentas de estudiante |
 | **Staff** | — | Crea y desactiva cuentas de moderador y administrador |
 | **Cuenta** | Su correo, su rol, su alcance y Cerrar sesión | Lo mismo |
 
 **[Nuevo]** En Reportes se filtra por estado (pendientes, resueltos, descartados) y por motivo. En Usuarios, por estado y rol, y se ordena por nombre, por más reportados o por más recientes. Una cuenta suspendida no puede iniciar sesión hasta que la reactiven.
 
+**[Nuevo]** **Eliminar una cuenta:** en Usuarios → **Ver** → **Eliminar cuenta**, escribe el motivo. Se borran el perfil, las fotos, los matches con sus chats, los bloqueos y las membresías en grupos, y **no se puede deshacer**. El motivo queda en el historial de moderación. Solo aplica a cuentas de estudiante; el staff se da de baja en Staff.
+
 ## Lo que todavía no está en la app
 
-**[Nuevo]** La API ya permite **recuperar la contraseña por SMS**, pero la app solo ofrece el enlace por correo. Las **sesiones activas**, que antes estaban en esta lista, ya están en la app desde el 30 de noviembre (ver [Sesiones activas](#sesiones-activas)).
+**[Nuevo]** La API ya permite **recuperar la contraseña por SMS**, pero la app solo ofrece el enlace por correo. **Reenviar el correo de verificación** tampoco funciona todavía: el botón está en la app, pero la API no tiene esa ruta (DEF-48). Las **sesiones activas**, que antes estaban en esta lista, ya están en la app desde el 30 de noviembre (ver [Sesiones activas](#sesiones-activas)).
 
 Ver [Rúbrica de la Unidad 3](/docs/project/unit-3#3-y-5-integración-de-la-app-con-la-api).
