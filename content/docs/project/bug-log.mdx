@@ -59,8 +59,10 @@ description: "Registro de los errores que han salido en el proyecto: qué pasaba
 | **[Nuevo]** 29 nov | Las pruebas del backend fallaban con un `.env` local que usa el disco `local` | Entorno local | Backend #90 |
 | **[Nuevo]** 29 nov | El selector de fecha tenía un botón dentro de otro y daba error en web | Frontend | Frontend #38 |
 | **[Nuevo]** 30 nov | El registro no guardaba cuándo se aceptaron el aviso y las normas | Privacidad | Frontend #43 |
-| **[Nuevo]** 30 nov | Recargar una pantalla o abrir un enlace directo daba 404 en Vercel | Despliegue | Frontend #47 (en revisión) |
-| **[Nuevo]** 30 nov | El ejemplo del correo mostraba el dominio viejo de la UTT | Frontend | Frontend #47 (en revisión) |
+| **[Nuevo]** 30 nov | Recargar una pantalla o abrir un enlace directo daba 404 en Vercel | Despliegue | Frontend #47 y #48 |
+| **[Nuevo]** 30 nov | El ejemplo del correo mostraba el dominio viejo de la UTT | Frontend | Frontend #47 y #48 |
+| **[Nuevo]** 27 – 30 nov | El servidor de pruebas dejó de actualizarse con lo nuevo de `develop` | Despliegue | Servidor (script de actualización) |
+| **[Nuevo]** 1 dic | La web salía en blanco después de agregar `+html.tsx` | Frontend | Frontend #49 |
 
 ## Seguridad y privacidad
 
@@ -247,6 +249,14 @@ Salieron juntos, al revisar qué pasa cuando alguien sube una foto de más de 5 
 - **Para que no vuelva:** así está en los pasos de [Desplegar](/docs/backend/deployment#desplegar) y en el script de la actualización automática.
 - **Dónde:** entorno de pruebas.
 
+### El servidor de pruebas dejó de actualizarse (27 – 30 nov)
+
+- **[Nuevo] Qué pasaba:** lo que se fusionaba en `develop` ya no llegaba al servidor de pruebas. Se quedó en el backend #84 (27 nov, 20:47) y no tomó del #89 al #93. Como `app.kodev.online` usa esa API, la info del match y la ubicación del chat fallaban en la app web. En la bitácora, cada 5 minutos salía "Ya hay una actualización en curso".
+- **Causa:** el script de pruebas y el de producción comparten el candado `/run/kampus-deploy.lock`, para no compilar los dos a la vez. Sus dos timers tienen la misma configuración, así que arrancan en el mismo segundo. Los scripts pedían el candado con `flock -n`, que se rinde si está ocupado: producción casi siempre llegaba primero y pruebas se salía sin actualizar.
+- **Solución:** los dos scripts esperan hasta 15 minutos a que se libere el candado (`flock -w 900`) en vez de rendirse. El 30 nov se lanzó a mano la actualización pendiente (`sudo systemctl start kampus-deploy.service`), y pruebas pasó al #93.
+- **Para que no vuelva:** si después de un merge pruebas no cambia, revisar `journalctl -u kampus-deploy`. Con la espera, el segundo script termina su turno en lugar de saltarlo.
+- **Dónde:** servidor (`/usr/local/bin/kampus-deploy` y `kampus-deploy-prod`), DEF-50.
+
 ## CI y dependencias
 
 ### Vulnerabilidades en dependencias (29 oct y 10 nov)
@@ -328,8 +338,9 @@ Los arregla el equipo de frontend. Se anotan aquí para tener el registro comple
 | **[Nuevo]** 29 nov | Los avisos solo se veían en el panel de staff: el estudiante no veía errores ni confirmaciones | Frontend #37 |
 | **[Nuevo]** 29 nov | El selector de fecha tenía un botón dentro de otro (error de hidratación en web) | Frontend #38 |
 | **[Nuevo]** 30 nov | El registro validaba las casillas del aviso y las normas, pero no las mandaba a la API | Frontend #43 |
-| **[Nuevo]** 30 nov | Recargar Chats, Grupos o Perfil, o abrir un enlace directo, daba 404 en Vercel (DEF-42) | Frontend #47 (en revisión) |
-| **[Nuevo]** 30 nov | El ejemplo del correo mostraba `utt.edu.mx` en lugar de `uttcampus.edu.mx` (DEF-40) | Frontend #47 (en revisión) |
+| **[Nuevo]** 30 nov | Recargar Chats, Grupos o Perfil, o abrir un enlace directo, daba 404 en Vercel (DEF-42) | Frontend #47 y #48 |
+| **[Nuevo]** 30 nov | El ejemplo del correo mostraba `utt.edu.mx` en lugar de `uttcampus.edu.mx` (DEF-40) | Frontend #47 y #48 |
+| **[Nuevo]** 1 dic | La web salía en blanco después de agregar `+html.tsx` para poner `lang="es"`: la plantilla era la de versiones anteriores de Expo y no dibujaba los scripts de la app. Ahora usa `useServerDocumentContext()` (DEF-51). | Frontend #49 |
 
 ## Documentación
 
