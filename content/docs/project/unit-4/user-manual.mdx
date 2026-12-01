@@ -7,7 +7,7 @@ description: "Cómo usar Kampus, con capturas de cada pantalla: crear la cuenta,
 
 **[Nuevo]** Actualizado el 30 de noviembre con lo que el equipo de app fusionó del 29 al 30 de noviembre: la info del match con bloquear y reportar, Bloqueados, Sesiones activas, la eliminación de la cuenta, la ubicación en el chat y las secciones Reportes y Usuarios del panel. Las capturas son de `app.kodev.online` con la cuenta de demostración, en tamaño de celular y en modo oscuro.
 
-**[Nuevo]** También incluye las correcciones de las [pruebas de usabilidad](/docs/project/unit-4/usability-tests) (Frontend #47) y eliminar cuentas desde el panel (Frontend #46). Las capturas de Registro, Seguridad y Bloqueados son de antes de esas correcciones.
+**[Nuevo]** También incluye las correcciones de las [pruebas de usabilidad](/docs/project/unit-4/usability-tests) (Frontend #47) y eliminar cuentas desde el panel (Frontend #46). Las capturas de Registro, Inicio de sesión, Recuperar contraseña, el perfil completo de Descubrir, Seguridad y Personas bloqueadas se volvieron a tomar el 1 de diciembre, ya con esas correcciones.
 
 ## Dónde entrar
 
@@ -45,7 +45,7 @@ Solo se aceptan los dominios de las tres universidades (por ejemplo `@uttcampus.
 
 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: '1rem', margin: '1.5rem 0' }}>
   <figure style={{ margin: 0 }}>
-    <img src="/docs/project/manual/01-registro.webp" width={390} height={844} alt="Pantalla Crea tu cuenta, con nombre, apellido, correo institucional, contraseña y las dos casillas de aceptación" style={{ width: '100%', height: 'auto', borderRadius: '12px', margin: 0 }} />
+    <img src="/docs/project/manual/01-registro.webp" width={390} height={844} alt="Pantalla Crea tu cuenta con nombre, apellido, correo institucional con los dominios aceptados, contraseña con sus tres reglas y las dos casillas de aceptación" style={{ width: '100%', height: 'auto', borderRadius: '12px', margin: 0 }} />
     <figcaption style={{ fontSize: '0.85rem', marginTop: '0.5rem' }}>Registro</figcaption>
   </figure>
 </div>
@@ -114,7 +114,7 @@ Si las dos personas se dan "Me interesa", aparece **¡Es un match!** y ya pueden
     <figcaption style={{ fontSize: '0.85rem', marginTop: '0.5rem' }}>Descubrir: Para ti</figcaption>
   </figure>
   <figure style={{ margin: 0 }}>
-    <img src="/docs/project/manual/06-perfil-completo.webp" width={390} height={844} alt="Perfil completo de un estudiante con su nombre, edad, intereses en común y Sobre mí" style={{ width: '100%', height: 'auto', borderRadius: '12px', margin: 0 }} />
+    <img src="/docs/project/manual/06-perfil-completo.webp" width={390} height={844} alt="Perfil completo de un estudiante en Descubrir con su nombre, edad, intereses en común y Sobre mí" style={{ width: '100%', height: 'auto', borderRadius: '12px', margin: 0 }} />
     <figcaption style={{ fontSize: '0.85rem', marginTop: '0.5rem' }}>Perfil completo</figcaption>
   </figure>
   <figure style={{ margin: 0 }}>
@@ -203,12 +203,16 @@ Si ya tienes un reporte en revisión sobre esa persona, la app te avisa en lugar
 
 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: '1rem', margin: '1.5rem 0' }}>
   <figure style={{ margin: 0 }}>
+    <img src="/docs/project/manual/06b-reportar-desde-descubrir.webp" width={390} height={844} alt="Parte de abajo del perfil completo en Descubrir con los datos institucionales, los intereses en común y el enlace Reportar en rojo" style={{ width: '100%', height: 'auto', borderRadius: '12px', margin: 0 }} />
+    <figcaption style={{ fontSize: '0.85rem', marginTop: '0.5rem' }}>Reportar desde Descubrir</figcaption>
+  </figure>
+  <figure style={{ margin: 0 }}>
     <img src="/docs/project/manual/14-reportar.webp" width={390} height={844} alt="Diálogo Reportar con los motivos Acoso, Perfil falso, Contenido inapropiado, Spam y Otro, el campo Qué pasó y los botones Cancelar y Reportar" style={{ width: '100%', height: 'auto', borderRadius: '12px', margin: 0 }} />
     <figcaption style={{ fontSize: '0.85rem', marginTop: '0.5rem' }}>Reportar</figcaption>
   </figure>
   <figure style={{ margin: 0 }}>
-    <img src="/docs/project/manual/19-bloqueados.webp" width={390} height={844} alt="Pantalla Bloqueados vacía con el texto No has bloqueado a nadie y cómo bloquear a alguien" style={{ width: '100%', height: 'auto', borderRadius: '12px', margin: 0 }} />
-    <figcaption style={{ fontSize: '0.85rem', marginTop: '0.5rem' }}>Personas bloqueadas (antes se llamaba Bloqueados)</figcaption>
+    <img src="/docs/project/manual/19-bloqueados.webp" width={390} height={844} alt="Pantalla Personas bloqueadas vacía con el texto No has bloqueado a nadie y cómo bloquear a alguien" style={{ width: '100%', height: 'auto', borderRadius: '12px', margin: 0 }} />
+    <figcaption style={{ fontSize: '0.85rem', marginTop: '0.5rem' }}>Personas bloqueadas</figcaption>
   </figure>
 </div>
 
@@ -283,7 +287,7 @@ Desde la misma pantalla puedes generar códigos nuevos o desactivarla.
 
 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: '1rem', margin: '1.5rem 0' }}>
   <figure style={{ margin: 0 }}>
-    <img src="/docs/project/manual/18-seguridad.webp" width={390} height={844} alt="Pantalla Seguridad con Activar verificación en dos pasos, Bloqueados, Sesiones activas y Eliminar cuenta" style={{ width: '100%', height: 'auto', borderRadius: '12px', margin: 0 }} />
+    <img src="/docs/project/manual/18-seguridad.webp" width={390} height={844} alt="Pantalla Seguridad con Activar verificación en dos pasos, la sección Bloqueos con Personas bloqueadas, Sesiones activas y Eliminar cuenta" style={{ width: '100%', height: 'auto', borderRadius: '12px', margin: 0 }} />
     <figcaption style={{ fontSize: '0.85rem', marginTop: '0.5rem' }}>Seguridad</figcaption>
   </figure>
   <figure style={{ margin: 0 }}>
