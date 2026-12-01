@@ -63,6 +63,9 @@ description: "Registro de los errores que han salido en el proyecto: qué pasaba
 | **[Nuevo]** 30 nov | El ejemplo del correo mostraba el dominio viejo de la UTT | Frontend | Frontend #47 y #48 |
 | **[Nuevo]** 27 – 30 nov | El servidor de pruebas dejó de actualizarse con lo nuevo de `develop` | Despliegue | Servidor (script de actualización) |
 | **[Nuevo]** 1 dic | La web salía en blanco después de agregar `+html.tsx` | Frontend | Frontend #49 |
+| **[Nuevo]** 1 dic | Los errores del registro no se borraban al corregir el campo | Frontend | Frontend #50 |
+| **[Nuevo]** 1 dic | "Reenviar correo" no hacía nada: la API no tenía la ruta | Registro | Backend #95 y Frontend #51 |
+| **[Nuevo]** 1 dic | El correo de verificación llegaba en inglés | Registro | Backend #96 |
 
 ## Seguridad y privacidad
 
@@ -341,6 +344,8 @@ Los arregla el equipo de frontend. Se anotan aquí para tener el registro comple
 | **[Nuevo]** 30 nov | Recargar Chats, Grupos o Perfil, o abrir un enlace directo, daba 404 en Vercel (DEF-42) | Frontend #47 y #48 |
 | **[Nuevo]** 30 nov | El ejemplo del correo mostraba `utt.edu.mx` en lugar de `uttcampus.edu.mx` (DEF-40) | Frontend #47 y #48 |
 | **[Nuevo]** 1 dic | La web salía en blanco después de agregar `+html.tsx` para poner `lang="es"`: la plantilla era la de versiones anteriores de Expo y no dibujaba los scripts de la app. Ahora usa `useServerDocumentContext()` (DEF-51). | Frontend #49 |
+| **[Nuevo]** 1 dic | En el registro, el error de un campo seguía en rojo aunque ya lo hubieras corregido; solo se quitaba al volver a enviar. Ahora se borra en cuanto editas ese campo (DEF-49). | Frontend #50 |
+| **[Nuevo]** 1 dic | "Reenviar correo" tenía un `TODO` y no hacía nada. Ahora llama a la ruta nueva del backend y avisa cuando se envió (DEF-48). | Frontend #51 |
 
 ## Documentación
 
