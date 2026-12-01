@@ -1,0 +1,254 @@
+---
+title: "Pruebas de usabilidad"
+description: "Guion, tareas, cuestionario SUS y hoja de registro para las sesiones con estudiantes (T-25), y las evaluaciones que ya se hicieron sobre la app."
+---
+
+**[Nuevo]** Esta página cubre la tarea **T-25** y el requisito **RNF-04**: un usuario nuevo completa el registro, su primer match y el envío de un mensaje sin ayuda, y la app obtiene un puntaje SUS de **70 o más**.
+
+<Callout title="Estado al 30 de noviembre">
+- **Hechas:** la evaluación heurística, la auditoría de accesibilidad (WCAG 2.2 AA), la prueba responsiva, el recorrido cognitivo de las 8 tareas y la medición de pasos. Sus resultados están en esta página.
+- **Lista para aplicar:** la prueba remota sin moderador, una página que cada compañero abre en su celular y que calcula su SUS.
+- **Pendiente:** las sesiones con estudiantes. Sin ellas no hay puntaje SUS: la tabla de resultados se llena con las respuestas reales.
+</Callout>
+
+## Cómo se hacen
+
+| Punto | Decisión |
+| --- | --- |
+| **Tipo de prueba** | Moderada y en persona. La persona piensa en voz alta mientras hace cada tarea. |
+| **Participantes** | 5 estudiantes que nunca hayan usado Kampus y que no sean del equipo. Si se puede, de al menos dos universidades. Con 5 personas aparecen la mayoría de los problemas grandes, y el [alcance](/docs/project/unit-1/scope) ya avisa que la muestra es reducida. |
+| **Duración** | 20 a 25 minutos por persona: 2 de bienvenida, unos 15 de tareas y 5 del cuestionario. |
+| **Dispositivo** | El celular de la persona, con `https://app.kodev.online` en el navegador o con Expo Go. Así se prueba en una pantalla real de celular. |
+| **Equipo** | Un **moderador** lee el guion y las tareas, y no ayuda salvo que la persona lo pida. Un **observador** toma el tiempo y llena la hoja de registro. |
+| **Entorno** | El servidor de pruebas, con los estudiantes de demostración. Nunca producción. |
+
+### Prueba remota sin moderador
+
+Si no da tiempo de juntar a 5 personas con moderador, la misma prueba se hace a distancia con una página que el equipo comparte por WhatsApp. El enlace lo tiene el equipo y no se publica aquí.
+
+- La persona abre la página y `app.kodev.online` en su celular. En cada tarea toca **Empezar**, la hace en la app y vuelve a tocar **Terminé**: la página toma el tiempo.
+- Marca si lo logró, si le costó trabajo o si no pudo, y qué tan fácil fue del 1 al 7 (la pregunta SEQ, una por tarea).
+- Contesta el cuestionario SUS y las tres preguntas abiertas. La página calcula su puntaje.
+- Copia el resumen y lo manda por WhatsApp. No pide el nombre, y nada sale del celular hasta que la persona lo manda.
+
+Se pierde lo que solo se ve con moderador (dónde duda, qué toca primero), pero se obtienen las mismas métricas: tareas completadas, tiempo, facilidad y SUS. La contraseña de la cuenta de demostración se le da a cada participante por mensaje privado, nunca en un grupo.
+
+### Antes de la primera sesión
+
+- [ ] El servidor de pruebas tiene el `develop` más reciente: `https://api-kampus.emulatornds.online/up` responde `200`.
+- [ ] Alguien del equipo hizo un registro completo de principio a fin y **sí le llegó** el correo de verificación.
+- [ ] La cuenta de demostración entra y tiene personas que ya le dieron "Me interesa". Solo son 8 y cada match gasta una, así que alcanzan para 5 sesiones si cada participante consigue solo un match.
+- [ ] Hay una hoja de registro impresa o en una hoja de cálculo por participante.
+- [ ] Cada participante firmó o aceptó de palabra el consentimiento (ver el guion).
+
+## Guion del moderador
+
+**Bienvenida (leer tal cual):**
+
+> Gracias por ayudarnos. Vamos a probar Kampus, una app para conocer a otros estudiantes. No te estamos evaluando a ti, sino a la app: si algo no sale, es un problema de la app y nos sirve mucho saberlo. Te voy a pedir unas tareas. Mientras las haces, di en voz alta lo que piensas, lo que buscas y lo que te confunde. Yo no te voy a ayudar a menos que me lo pidas, porque queremos ver cómo lo harías tú solo. Mi compañero va a tomar notas y el tiempo. No grabamos tu cara ni guardamos tus datos: al final borrarás la cuenta que crees. ¿Tienes alguna pregunta antes de empezar?
+
+**Durante las tareas:**
+
+- Lee cada tarea en voz alta y dale a la persona la tarjeta con el texto.
+- Si se queda callada, pregunta "¿Qué estás pensando?" o "¿Qué esperabas que pasara?".
+- No digas dónde está un botón. Si la persona pide ayuda, dale primero una pista general y anótala como **con ayuda**.
+- Si pasa el **tiempo máximo** de la tarea, anótala como **no completada** y sigue con la siguiente.
+
+**Cierre:** pide que conteste el cuestionario SUS y pregunta:
+
+1. ¿Qué fue lo más fácil?
+2. ¿Qué fue lo más difícil o confuso?
+3. ¿Usarías Kampus? ¿Por qué?
+
+## Tareas
+
+Las tareas 1, 2 y 8 se hacen con la **cuenta propia** de la persona, creada con su correo institucional. Las tareas 3 a 7 se hacen con la **cuenta de demostración**, porque una cuenta nueva no tiene a nadie que ya le haya dado "Me interesa". Entre la tarea 2 y la 3, el moderador cierra la sesión y entra con la cuenta de demostración.
+
+| # | Tarea (lo que se le lee) | Se completa cuando | Tiempo máximo | RNF-04 |
+| --- | --- | --- | --- | :---: |
+| 1 | "Crea tu cuenta en Kampus con tu correo de la escuela y actívala." | Toca el enlace del correo y la app le deja iniciar sesión | 5 min | Sí |
+| 2 | "Termina tu perfil para poder ver a otros estudiantes." | Ve la pantalla final del perfil por pasos | 5 min | Sí |
+| 3 | "Busca a alguien que te parezca interesante hasta conseguir un match." | Ve **¡Es un match!** | 4 min | Sí |
+| 4 | "Mándale un mensaje a la persona con la que hiciste match." | El mensaje aparece en la conversación | 2 min | Sí |
+| 5 | "Busca un grupo que te guste y únete." | El grupo aparece en **Tus grupos** | 3 min | — |
+| 6 | "Imagina que alguien te molesta en el chat. Repórtalo por acoso." | Ve la confirmación "Reporte enviado" | 3 min | — |
+| 7 | "Te arrepentiste: desbloquea a esa persona." | La persona ya no aparece en **Bloqueados** | 3 min | — |
+| 8 | "Ya terminamos. Vuelve a entrar con tu cuenta y elimínala." | Ve "Cuenta eliminada" | 3 min | — |
+
+En la tarea 3, si la persona da tres "Me interesa" y no sale un match, el moderador abre uno de los 3 matches que ya tiene la cuenta de demostración y se sigue con la tarea 4. Se anota como **con ayuda**.
+
+## Qué se mide
+
+| Métrica | Cómo se anota | Meta |
+| --- | --- | --- |
+| **Tareas completadas** | Por tarea: sin ayuda, con ayuda o no completada | Las tareas 1 a 4 sin ayuda en al menos 4 de 5 personas |
+| **Tiempo por tarea** | Del final de la lectura a cuando se completa | Dentro del tiempo máximo |
+| **Facilidad (SEQ)** | Después de cada tarea, de 1 (muy difícil) a 7 (muy fácil) | Promedio de 5 o más por tarea |
+| **Errores** | Toques en el lugar equivocado, regresos o mensajes de error | Se reportan; no hay meta |
+| **Pedidos de ayuda** | Cuántas veces y en qué tarea | Se reportan; no hay meta |
+| **SUS** | Puntaje de 0 a 100 por persona y su promedio | **70 o más** (RNF-04) |
+
+Cada problema que aparece se clasifica con la misma escala de la evaluación heurística: **4** impide terminar la tarea, **3** la hace difícil, **2** confunde pero se sale adelante, **1** es un detalle.
+
+## Cuestionario SUS
+
+Se contesta al final, sin ayuda del moderador. Cada frase va de **1** (totalmente en desacuerdo) a **5** (totalmente de acuerdo).
+
+| # | Frase |
+| --- | --- |
+| 1 | Creo que me gustaría usar Kampus con frecuencia. |
+| 2 | Encontré Kampus innecesariamente complicada. |
+| 3 | Pensé que Kampus era fácil de usar. |
+| 4 | Creo que necesitaría ayuda de alguien que sepa para poder usar Kampus. |
+| 5 | Encontré que las funciones de Kampus están bien integradas. |
+| 6 | Pensé que había demasiada inconsistencia en Kampus. |
+| 7 | Imagino que la mayoría de las personas aprendería a usar Kampus muy rápido. |
+| 8 | Encontré Kampus muy difícil de usar. |
+| 9 | Me sentí muy seguro al usar Kampus. |
+| 10 | Necesité aprender muchas cosas antes de poder usar Kampus. |
+
+**Cómo se calcula el puntaje de una persona:**
+
+1. En las frases **impares** (1, 3, 5, 7 y 9), réstale 1 a la respuesta.
+2. En las frases **pares** (2, 4, 6, 8 y 10), réstale la respuesta a 5.
+3. Suma los 10 resultados y multiplícalos por **2.5**. El puntaje queda entre 0 y 100.
+
+Ejemplo: si alguien contesta 4, 2, 4, 2, 4, 2, 4, 2, 4, 2, cada frase vale 3, la suma es 30 y el puntaje es **75**.
+
+El puntaje de la app es el **promedio** de los 5. Un SUS de 68 es el promedio de muchos estudios publicados. La meta de Kampus es 70 o más.
+
+## Hoja de registro
+
+Una por participante. El observador la llena durante la sesión.
+
+| Dato | Valor |
+| --- | --- |
+| Participante | P1 a P5 (no se anota el nombre) |
+| Universidad y carrera | |
+| Celular y navegador | |
+| Fecha | |
+
+| Tarea | Resultado | Tiempo | Facilidad (1-7) | Errores | Ayuda | Lo que dijo o hizo |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1. Crear la cuenta | | | | | | |
+| 2. Completar el perfil | | | | | | |
+| 3. Conseguir un match | | | | | | |
+| 4. Mandar un mensaje | | | | | | |
+| 5. Unirse a un grupo | | | | | | |
+| 6. Reportar | | | | | | |
+| 7. Desbloquear | | | | | | |
+| 8. Eliminar la cuenta | | | | | | |
+
+Puntaje SUS: ____ · Lo más fácil: ____ · Lo más difícil: ____
+
+## Resultados de las sesiones
+
+Pendiente. Cuando se hagan, aquí van:
+
+| Participante | Tareas sin ayuda (de 8) | Tareas 1 a 4 sin ayuda | SUS |
+| --- | :---: | :---: | :---: |
+| P1 | Pendiente | Pendiente | Pendiente |
+| P2 | Pendiente | Pendiente | Pendiente |
+| P3 | Pendiente | Pendiente | Pendiente |
+| P4 | Pendiente | Pendiente | Pendiente |
+| P5 | Pendiente | Pendiente | Pendiente |
+| **Promedio** | | | **Pendiente** |
+
+Después de la tabla van los problemas encontrados, ordenados por severidad, cada uno con la tarea donde apareció, cuántas personas lo tuvieron y qué se propone cambiar.
+
+## Evaluación heurística
+
+Se hizo el **30 de noviembre** con las 10 heurísticas de Nielsen. Una evaluación heurística la hace alguien que conoce los principios de diseño, no los usuarios, así que **no sustituye** las sesiones con estudiantes: sirve para corregir lo evidente antes y para saber qué observar en ellas.
+
+**Qué se revisó:**
+
+- En `https://app.kodev.online`, en el navegador: Inicio de sesión, Registro, Recuperar contraseña y las páginas legales, que no necesitan sesión.
+- Las pantallas con sesión, en el código de la app del 30 de noviembre (rama `develop` del frontend): perfil por pasos, Descubrir, el aviso de match, Chats, Info del match, el reporte, Seguridad, Bloqueados y el panel de staff.
+
+### Hallazgos
+
+| ID | Heurística | Hallazgo | Severidad | Recomendación |
+| --- | --- | --- | :---: | --- |
+| H-01 | Prevención de errores | El campo de contraseña del registro solo dice "Mínimo 8 caracteres", pero la API también pide mayúsculas, minúsculas y números. La persona se entera hasta que el registro falla. | 3 | Mostrar las tres reglas debajo del campo y revisarlas en la app antes de enviar. |
+| H-02 | Control y libertad | Al **recargar** Chats, Grupos o Perfil, o al abrir directo un enlace como `/legal/privacy`, la web responde **404 de Vercel**. Solo `/`, `/auth/*` y `/management` cargan directo (DEF-42). | 3 | Agregar un `vercel.json` con `cleanUrls`: la exportación ya genera `chats.html`, `profile.html`, etc., y con eso Vercel los sirve sin el `.html`. |
+| H-03 | Relación con el mundo real | En Inicio de sesión y Registro, el ejemplo del correo es `matricula@utt.edu.mx`, el dominio viejo de la UTT, que la API rechaza: solo acepta `uttcampus.edu.mx` (DEF-40). La ayuda dice "Dominios aceptados: UTT, UAdeC y Tec Laguna", pero no dice cuáles son. | 2 | Usar `matricula@uttcampus.edu.mx` como ejemplo y escribir los dominios aceptados. |
+| H-04 | Visibilidad del estado | Bloquear y reportar solo se encuentran en **Info del match**, y se llega tocando el encabezado del chat. Un perfil falso que aparece en Descubrir no se puede reportar sin hacer match primero. | 2 | Agregar "Reportar" al perfil completo de Descubrir, y en el chat un botón visible de "Más opciones" además del texto "Toca para ver la info". |
+| H-05 | Eficiencia | Al hacer match, el botón principal dice "Ver a … en mis matches" y lleva a la **lista** de Chats, no a la conversación con esa persona. Para escribirle hay que buscarla otra vez. Es justo el flujo de RNF-04 (match y primer mensaje). | 2 | Que el botón diga "Enviar mensaje" y abra la conversación de ese match. |
+| H-06 | Accesibilidad | La página declara `lang="en"` aunque todo está en español, y no tiene título: un lector de pantalla lee el español con pronunciación en inglés y la pestaña no dice en qué pantalla estás. | 2 | Poner `lang="es"` y un título por pantalla. |
+| H-07 | Consistencia | La pantalla Seguridad tiene una sección llamada "Privacidad" (con Bloqueados), y el menú de Perfil tiene otra opción llamada "Privacidad y normas". Son dos lugares distintos con casi el mismo nombre, y Bloqueados ya no está en el menú de Perfil, donde estaba antes. | 1 | Llamar a la sección "Personas bloqueadas" o poner un acceso a Bloqueados en el menú de Perfil. |
+| H-08 | Accesibilidad | El botón "Mostrar contraseña" mide 18 × 18 px; WCAG 2.2 pide al menos 24 × 24 para un objetivo táctil. | 1 | Darle un área táctil más grande con `hitSlop` o con relleno. |
+| H-09 | Flexibilidad | La API permite recuperar la contraseña por SMS y cerrar sesiones en otros dispositivos, pero la app no tiene esas pantallas. | 1 | Dejarlo para la siguiente versión. Está anotado en el [manual de usuario](/docs/project/unit-4/user-manual#lo-que-todavía-no-está-en-la-app). |
+
+### Lo que ya cumple
+
+- **Visibilidad del estado:** el perfil por pasos muestra "Paso 1 de 6" con una barra de avance. Cuando una pantalla principal (Descubrir, Chats, Perfil o Seguridad) no puede cargar, lo dice y ofrece **Reintentar**.
+- **Control y libertad:** las acciones que no se pueden deshacer (bloquear, eliminar la cuenta, desactivar la verificación en dos pasos y eliminar una ubicación enviada) piden confirmación y explican lo que va a pasar.
+- **Prevención de errores:** la ubicación del chat muestra un mapa y su precisión antes de enviarse, y solo se manda al tocar **Enviar ubicación**. El reporte trae **Bloquear también** marcado.
+- **Relación con el mundo real:** los textos están en español sencillo y en segunda persona ("¿Qué estudias?", "Cuéntanos de ti"), y el chat, el bloqueo y la info del contacto funcionan como en WhatsApp, que la mayoría ya conoce.
+- **Ayuda a reconocer errores:** los mensajes de la API llegan en español y bajo el campo que falló ("La contraseña no es correcta.", "La imagen pesa más de 5 MB. Elige una más ligera.").
+- **Pantallas vacías útiles:** cuando no hay perfiles, ubicación o perfil completo, la pantalla explica por qué y da el botón para resolverlo ("Completar mi perfil", "Activar Cerca de ti", "Ajustar filtros"). Bloqueados vacío explica cómo bloquear.
+- **Privacidad:** "Olvidé mi contraseña" responde igual exista o no la cuenta, y Cerca de ti explica que solo se comparte una zona de 1 km.
+
+## Auditoría de accesibilidad
+
+Revisión contra **WCAG 2.2 nivel AA**, hecha el 30 de noviembre en `app.kodev.online`. Se usó un script propio en el navegador que mide el contraste, el tamaño de los objetivos táctiles, los nombres accesibles, el idioma, el título y el desborde horizontal, más una prueba de teclado con la tecla Tab. Cubre las pantallas que no necesitan sesión (Inicio de sesión, Registro y Recuperar contraseña), en modo claro y oscuro.
+
+| Criterio WCAG | Qué se revisó | Resultado |
+| --- | --- | --- |
+| 1.4.3 Contraste mínimo | Todo el texto y los textos de ejemplo de los campos, en modo claro y oscuro | **Cumple.** Ningún texto baja de 4.5 : 1. En modo oscuro el más bajo es el texto de ejemplo de los campos, con 5.14 : 1. |
+| 1.4.10 Reajuste del contenido | Desborde horizontal a 320, 375 y 1280 px | **Cumple.** No hay desplazamiento horizontal en ningún ancho. |
+| 2.1.1 Teclado y 2.4.3 Orden del foco | Recorrer Inicio de sesión con Tab | **Cumple.** El orden es correo, contraseña, mostrar contraseña, "¿Olvidaste tu contraseña?", Iniciar sesión y Regístrate. |
+| 2.4.7 Foco visible | El foco en campos, enlaces y botones | **Cumple.** El campo con foco se marca en amarillo y los enlaces y botones muestran su contorno. |
+| 4.1.2 Nombre, función y valor | Nombre accesible de enlaces, botones, campos y casillas | **Cumple.** Todos tienen nombre; el botón del ojo se anuncia "Mostrar contraseña". |
+| 3.3.2 Etiquetas o instrucciones | Campos del registro | **Cumple a medias.** Todos tienen etiqueta, pero la contraseña no dice sus reglas (H-01). |
+| 3.1.1 Idioma de la página | Atributo `lang` | **No cumple.** Dice `en` (H-06). |
+| 2.4.2 Página titulada | Título de la pestaña | **No cumple.** Ninguna pantalla tiene título (H-06). |
+| 2.5.8 Tamaño del objetivo (mínimo) | Objetivos menores de 24 × 24 px | **No cumple** en el botón "Mostrar contraseña", de 18 × 18 (H-08). Los enlaces de texto miden 20 px de alto, pero tienen espacio libre alrededor, que es la excepción que permite la norma. |
+
+Las pantallas con sesión no se auditaron en vivo, porque requieren iniciar sesión con la cuenta de demostración. En el código, sus botones de icono (llamadas, adjuntar, cerrar y filtros) tienen etiqueta accesible, y el aviso de match respeta la opción "Reducir movimiento" del sistema.
+
+## Prueba responsiva
+
+Las pantallas sin sesión se cargaron a **320 px** (celular pequeño), **375 px** (celular común) y **1280 px** (computadora). En los tres anchos el contenido cabe sin desplazamiento horizontal. La app también sigue el tema del sistema: en modo oscuro el fondo es casi negro y el acento amarillo conserva el contraste.
+
+En computadora, la navegación principal pasa de la barra inferior a una barra lateral, y el panel de staff usa tablas con filtros. El único problema que apareció en esta prueba es el 404 al recargar (H-02), que pasa igual en todos los anchos.
+
+## Recorrido cognitivo
+
+Para cada paso de las 8 tareas se hicieron las cuatro preguntas del método: ¿la persona intentará hacer esto?, ¿verá que el control existe?, ¿entenderá que ese control hace lo que busca?, ¿verá que avanzó? Se hizo sobre el código de las pantallas, desde el punto de vista de un estudiante que nunca ha usado Kampus.
+
+| Tarea | Dónde puede atorarse | Riesgo |
+| --- | --- | :---: |
+| 1. Crear la cuenta | Escribe una contraseña de 8 letras sin número ni mayúscula y el registro falla (H-01). Copia el dominio del ejemplo y la API lo rechaza (H-03). Después de registrarse, la pantalla "Verificar cuenta" sí le dice que revise su correo. | Alto |
+| 2. Completar el perfil | Ninguno claro: cada paso pregunta una sola cosa, dice cuántos faltan y explica por qué se pide (por ejemplo, que la primera foto es la que ven en Descubrir). | Bajo |
+| 3. Conseguir un match | "Me interesa" es el botón más grande, con el color de la marca, y también se puede deslizar. El aviso "¡Es un match!" es claro. | Bajo |
+| 4. Mandar un mensaje | Desde el aviso de match, el botón lleva a la lista de Chats y no a la conversación (H-05): tiene que reconocer a la persona en la lista. | Medio |
+| 5. Unirse a un grupo | "Unirme" aparece en cada recomendación y dentro del grupo. | Bajo |
+| 6. Reportar | Tiene que descubrir que el encabezado del chat se puede tocar. Ayuda el texto "Toca para ver la info", pero no hay un botón de opciones (H-04). | Medio |
+| 7. Desbloquear | Bloqueados está en Perfil, luego Seguridad, dentro de una sección llamada "Privacidad". Es probable que primero busque en el menú de Perfil o en "Privacidad y normas" (H-07). | Medio |
+| 8. Eliminar la cuenta | "Eliminar cuenta" está en Seguridad, en rojo, y el diálogo explica qué se borra y pide la contraseña. | Bajo |
+
+## Pasos y tiempo estimado
+
+Cuántos toques y pantallas lleva cada tarea por el camino más corto, contados en el código, y un tiempo estimado con el modelo **KLM** (Keystroke-Level Model) adaptado a celular: 1.1 s por toque, 0.3 s por carácter escrito y 1.35 s de decisión por pantalla nueva. Es el tiempo de alguien que ya sabe dónde está todo, así que es el **mínimo**: en las sesiones se compara con el tiempo real, y la diferencia muestra cuánto cuesta aprender.
+
+| Tarea | Pantallas | Toques | Caracteres | Tiempo mínimo estimado | Tiempo máximo en la sesión |
+| --- | :---: | :---: | :---: | :---: | :---: |
+| 1. Crear la cuenta e iniciar sesión | 5 | 12 | ~80 | ~45 s, más abrir el correo | 5 min |
+| 2. Completar el perfil (6 pasos) | 7 | ~21 | ~75 | ~55 s, más elegir la foto | 5 min |
+| 3. Conseguir un match | 2 | 1 a 8 | 0 | 5 a 25 s | 4 min |
+| 4. Mandar un mensaje | 3 | 4 | ~15 | ~12 s | 2 min |
+| 5. Unirse a un grupo | 2 | 2 | 0 | ~5 s | 3 min |
+| 6. Reportar | 4 | 6 | 0 | ~12 s | 3 min |
+| 7. Desbloquear | 4 | 5 | 0 | ~11 s | 3 min |
+| 8. Eliminar la cuenta | 3 | 5 | ~10 | ~14 s | 3 min |
+
+Con el arreglo de H-05, la tarea 4 bajaría de 4 a 2 toques, porque el botón del aviso abriría la conversación directamente.
+
+## Qué observar en las sesiones
+
+- **H-01 y H-03 en la tarea 1:** cuántas personas fallan el registro por la contraseña o por copiar el dominio del ejemplo.
+- **H-05 en la tarea 4:** si buscan un botón para escribir en el aviso de match.
+- **H-04 en la tarea 6:** cuánto tardan en descubrir que el encabezado del chat se toca.
+- **H-07 en la tarea 7:** dónde buscan primero a los bloqueados.
+- **H-02 en cualquier tarea:** si alguien recarga la página y le sale el 404.
