@@ -48,7 +48,7 @@ Las tareas se derivan de los requisitos funcionales y no funcionales. La estimac
 | **T-29** | Estilo oscuro del mapa (MapLibre + OpenFreeMap) y componente base de mapa | RF-19 | Aless | 6 | T-03 | Mapa con estilo propio (calles sutiles, parques y agua) en móvil y escritorio. |
 | **T-30** | Vista "Cerca": avatares por zona, ficha rápida y distancia aproximada | RF-19 | Aless | 12 | T-28, T-29, T-35 | Avatares en el centro de su zona con desplazamiento fijo; la ficha abre el perfil expandido. |
 | **T-31** | Perfil expandible en Descubrir (galería, datos institucionales, grupos en común) | RF-21 | Luis | 6 | T-11, T-17 | Deslizar hacia arriba muestra el perfil completo; acciones siempre visibles. |
-| **T-32** | ~~Mensaje de ubicación en el chat (API + mini-mapa + confirmación previa)~~ **[Nuevo]** Pasa a fase 2 | RF-20, RNF-11 | Mario (API) / Luis (UI) | 10 | T-14, T-29 | Solo entre matches; confirmación antes de enviar; el emisor puede eliminarlo. |
+| **T-32** | Mensaje de ubicación en el chat (API + mini-mapa + confirmación previa). Pasó a fase 2 el 19 oct; **[Nuevo]** regresó al Sprint 5 y se cerró el 1 dic (backend #93, Frontend #44) | RF-20, RNF-11 | Mario (API) / Luis (UI) | 10 | T-14, T-29 | Solo entre matches; confirmación antes de enviar; el emisor puede eliminarlo. |
 | **T-33** | Contrato inicial de la API en OpenAPI (autenticación, registro y perfil) | RNF-07 | Alejandro (con Mario y Wilbert) | 4 | T-02 | Contrato en el repositorio con los endpoints de los Sprints 1 y 2; se actualiza cada sprint. |
 | **T-34** | Datos de demostración: usuarios verificados con perfil, fotos e intereses | RF-05, RNF-04 | Mario | 5 | T-07 | Al menos 60 usuarios entre las tres universidades; fotos de licencia libre; nunca se ejecuta en producción. |
 | **T-35** | API de la vista "Cerca": usuarios por zona con posición difuminada y distancia aproximada | RF-19, RNF-11 | Wilbert | 6 | T-28 | Solo usuarios con "Cerca de ti" activo; excluye bloqueados; nunca expone coordenadas exactas; < 500 ms. |
@@ -73,6 +73,12 @@ Las tareas se derivan de los requisitos funcionales y no funcionales. La estimac
 | **[Nuevo] T-54** | Selector de carreras predefinidas en el perfil | RF-03 | Alejandro | — | T-08 | La carrera se elige de una lista. |
 | **[Nuevo] T-55** | Mejoras de UX/UI del swipe de Descubrir y "Like" en lugar de corazón | RF-05 | Alejandro | — | T-11 | — |
 | **[Nuevo] T-56** | Salir de un grupo oficial siendo el único integrante | RF-11 | Alejandro | — | T-17 | El único integrante de un grupo oficial puede salir sin borrarlo; pruebas. |
+| **[Nuevo] T-57** | Rutas de Reportes y Usuarios en el panel de administración | RF-15, RF-24 | Alejandro | — | T-44 | Las pantallas cargan desde el menú del panel. |
+| **[Nuevo] T-58** | Catálogo de universidades desde la API (`GET /universities`) y mensajes de validación en español | RF-03 | Alejandro | — | T-08 | La app no tiene fijos los ids de las universidades. |
+| **[Nuevo] T-59** | Avisos invisibles para estudiantes y portada de grupo que no se subía en local | RF-09, RF-12 | Alejandro | — | T-17 | Los avisos se ven en toda la app; la portada se sube con el disco local. |
+| **[Nuevo] T-60** | Selectores de fecha y hora (calendario y hora sin escribir) | RF-11 | Alejandro | — | T-18 | Fechas y horas se eligen sin teclado. |
+| **[Nuevo] T-61** | Portada al crear un grupo oficial desde el panel | RF-12, RF-23 | Alejandro | — | T-42 | El grupo oficial se crea con su imagen. |
+| **[Nuevo] T-62** | Quitar el nombre del perfil por pasos (ya se pide en el registro) | RF-03 | Alejandro | — | T-49 | El primer paso pide solo la fecha de nacimiento. |
 
 *Esfuerzo total estimado: aproximadamente 320 horas de desarrollo, unas 6 a 7 horas por integrante por semana durante las 10 semanas del proyecto. Distribución de tareas propias: Wilbert 69 h, Mario 69 h, Aless 68 h, Luis 56 h y Alejandro 24 h; las tareas T-23, T-27 y T-32 se reparten entre varios integrantes. Las notificaciones dentro de la app (RF-17) se mantienen como función deseable sin tarea asignada: solo se implementan si el Sprint 5 termina con tiempo disponible.*
 
