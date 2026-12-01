@@ -1,9 +1,11 @@
 ---
 title: "Manual de usuario"
-description: "Cómo usar Kampus: crear la cuenta, completar el perfil, descubrir, chatear, unirse a grupos y cuidar la seguridad de la cuenta."
+description: "Cómo usar Kampus: crear la cuenta, completar el perfil, descubrir, chatear, unirse a grupos, bloquear o reportar y cuidar la seguridad de la cuenta."
 ---
 
 **[Nuevo]** Kampus es una app para conocer a otros estudiantes de la UTT, la UAdeC y el Tecnológico de la Laguna. Funciona en el navegador y en el celular (Android e iOS con Expo Go). Este manual sigue el orden en que una persona usa la app por primera vez.
+
+**[Nuevo]** Actualizado el 30 de noviembre con lo que el equipo de app fusionó del 29 al 30 de noviembre: la info del match con bloquear y reportar, Bloqueados, la eliminación de la cuenta, la ubicación en el chat y las secciones Reportes y Usuarios del panel.
 
 ## Dónde entrar
 
@@ -26,32 +28,46 @@ Los correos de demostración usan el dominio `demo.kampus.test`, que nunca recib
 
 ## 1. Crear la cuenta
 
-1. Abre la app y elige **Registrarse**.
-2. Escribe tu nombre, apellido, **correo institucional** y una contraseña de al menos 8 caracteres con mayúsculas, minúsculas y números.
-3. Acepta el **aviso de privacidad** y las **normas de comunidad**, y da **Registrarse**.
+1. Abre la app y elige **Regístrate**.
+2. Escribe tu nombre, tu apellido, tu **correo institucional** y una contraseña de al menos 8 caracteres con mayúsculas, minúsculas y números.
+3. Marca **Acepto el Aviso de privacidad** y **Acepto las Normas de comunidad**. Cada enlace abre su documento. Luego toca **Registrarse**.
 4. Abre el correo de verificación y toca el enlace. Sin verificar el correo no puedes entrar.
 
 Solo se aceptan los dominios de las tres universidades (por ejemplo `@uttcampus.edu.mx` en la UTT). Con otro correo, la app te dice que el dominio no es válido.
 
+**[Nuevo]** El campo de la contraseña solo dice "Mínimo 8 caracteres". Si te falta una mayúscula, una minúscula o un número, el aviso sale después de tocar **Registrarse**.
+
 ## 2. Iniciar sesión
 
-1. Escribe tu correo institucional y tu contraseña y da **Iniciar sesión**.
+1. Escribe tu correo institucional y tu contraseña y toca **Iniciar sesión**.
 2. Si activaste la verificación en dos pasos, la app te pide el código de 6 dígitos de tu app de autenticación.
 
 Después de 5 intentos fallidos, la cuenta se bloquea unos minutos. La sesión se mantiene al cerrar la app y dura 7 días.
 
+**[Nuevo]** Si tu cuenta se creó antes de que la app pidiera aceptar el aviso de privacidad y las normas de comunidad, al entrar verás **Antes de seguir**, con las casillas que te faltan. Acéptalas para continuar, o cierra sesión desde esa misma pantalla.
+
 ### Si olvidaste la contraseña
 
 1. En Inicio de sesión, toca **¿Olvidaste tu contraseña?**
-2. Escribe tu correo institucional y da **Enviar enlace**.
-3. Abre el correo y toca el enlace: te lleva a la pantalla para escribir la contraseña nueva. El enlace sirve una sola vez.
-4. Al cambiarla, se cierran todas tus sesiones abiertas.
+2. Escribe tu correo institucional y toca **Enviar enlace**.
+3. **[Nuevo]** La app siempre responde que revises tu correo, exista o no la cuenta, para no revelar qué correos están registrados.
+4. Abre el correo y toca el enlace: te lleva a la pantalla para escribir la contraseña nueva. El enlace sirve una sola vez.
+5. Al cambiarla, se cierran todas tus sesiones abiertas.
 
 ## 3. Completar el perfil
 
-La primera vez, la app te guía por pasos: nombre, fecha de nacimiento (mínimo 17 años), género, carrera, semestre, unas líneas sobre ti, tus intereses y **al menos una foto**. La primera foto es la que ven los demás en Descubrir. Hasta terminar el perfil no puedes usar Descubrir.
+**[Nuevo]** La primera vez, la app te guía en **6 pasos**:
 
-Desde **Perfil → Editar** puedes cambiar todo después. Las fotos se guardan sin la ubicación GPS que traen las del celular.
+1. **¿Cuándo naciste?** Mínimo 17 años. En tu perfil solo se ve tu edad.
+2. **¿Cómo te identificas?**
+3. **¿Qué estudias?** Carrera y semestre.
+4. **¿Qué te gusta?** Al menos 3 intereses.
+5. **Agrega tus fotos.** Al menos una. La primera es la que ven los demás en Descubrir.
+6. **Cuéntanos de ti.** Unas líneas sobre lo que te gusta hacer.
+
+El nombre ya no se pide aquí: se toma del registro. Hasta terminar el perfil no puedes usar Descubrir.
+
+Desde **Perfil → Editar** puedes cambiar todo después, también el nombre. Las fotos se guardan sin la ubicación GPS que traen las del celular.
 
 ## 4. Descubrir
 
@@ -66,13 +82,50 @@ Si las dos personas se dan "Me interesa", aparece **Es un match** y ya pueden ch
 
 **Cerca de ti** muestra en un mapa a los estudiantes de tu zona. Primero hay que activarlo (**Activar Cerca de ti**, en Descubrir o en tu perfil) y elegir tu zona (campus o colonia). Tu ubicación nunca se muestra exacta: solo una zona aproximada de 1 km y una distancia redondeada ([Privacidad de la ubicación](/docs/project/location-privacy)).
 
-## 5. Chats y videollamada
+## 5. Chats, llamadas y ubicación
 
 - En **Chats** están tus matches y tus conversaciones.
-- En una conversación puedes mandar texto e **imágenes**. Los mensajes llegan al momento.
-- Desde la conversación puedes iniciar una **videollamada 1 a 1**. La otra persona recibe el aviso de llamada entrante. La primera vez, la app pide permiso para la cámara y el micrófono.
+- En una conversación puedes mandar texto e **imágenes** (JPG o PNG de hasta 5 MB). Los mensajes llegan al momento.
+- **[Nuevo]** Arriba a la derecha están la **llamada de voz** y la **videollamada**, las dos 1 a 1. La otra persona recibe el aviso de llamada entrante. La primera vez, la app pide permiso para el micrófono y la cámara.
 
-## 6. Grupos
+**[Nuevo]** El botón **+** de la barra del chat abre tres opciones:
+
+| Opción | Qué hace |
+| --- | --- |
+| **Fotos** | Elige una imagen de tu galería. Puedes agregarle un texto. |
+| **Cámara** | Toma una foto en ese momento. En el celular pide permiso de cámara. |
+| **Ubicación** | Muestra un mapa con tu ubicación y su precisión aproximada. Solo se envía si tocas **Enviar ubicación**. |
+
+La ubicación que mandas en un chat **sí es exacta**, a diferencia de Cerca de ti. La otra persona ve un mapa y, al tocarlo, se abre en Google Maps. Si te arrepientes, puedes eliminar tu ubicación del chat.
+
+### Info del match
+
+**[Nuevo]** Toca la foto o el nombre de la persona en la parte de arriba del chat (abajo del nombre dice "Toca para ver la info"). Se abre **Info del match**, con:
+
+- su foto, su nombre, su universidad y su edad, y accesos a mensaje, llamada y videollamada;
+- sus fotos actuales, su carrera, su semestre, su "Sobre mí" y la fecha del match;
+- sus intereses, con los que tienen en común resaltados, y los **grupos en común**.
+
+Hasta abajo, en rojo, están las opciones para bloquear y reportar.
+
+## 6. Bloquear y reportar
+
+**[Nuevo]** Las dos opciones están al final de la **Info del match**.
+
+**Bloquear:** la app pide confirmar. El match y el chat desaparecen para los dos, y esa persona ya no puede escribirte ni llamarte, ni te ve en Descubrir ni en Cerca de ti.
+
+**Reportar:**
+
+1. Elige el motivo: **Acoso**, **Perfil falso**, **Contenido inapropiado**, **Spam** u **Otro**.
+2. Agrega un detalle. Con "Otro" es obligatorio.
+3. La casilla **Bloquear también** viene marcada. Déjala así si no quieres volver a ver a esa persona.
+4. Envía el reporte. La conversación se manda como evidencia para que un moderador la revise.
+
+Si ya tienes un reporte en revisión sobre esa persona, la app te avisa en lugar de crear otro.
+
+**Desbloquear:** en **Perfil → Seguridad → Bloqueados** ves a quién bloqueaste, con su foto, su universidad y la fecha. Toca a una persona y confirma para desbloquearla. Si tenían match, el chat regresa a Chats.
+
+## 7. Grupos
 
 - En **Grupos** ves los grupos y clubes de tu campus, puedes buscarlos por nombre y filtrarlos por categoría o universidad.
 - **Unirte:** entra al grupo y únete. En **Tus grupos** aparecen los tuyos y sus actividades próximas.
@@ -80,7 +133,20 @@ Si las dos personas se dan "Me interesa", aparece **Es un match** y ya pueden ch
 - Quien administra un grupo puede publicar **actividades**, editar el grupo o borrarlo. Cualquier integrante puede **abandonarlo**.
 - Los grupos **oficiales** los crea el staff de cada universidad. Los **interinstitucionales** están abiertos a las tres.
 
-## 7. Seguridad de la cuenta
+## 8. Perfil y ajustes
+
+**[Nuevo]** El menú de **Perfil** tiene:
+
+| Opción | Qué hay |
+| --- | --- |
+| **Editar** | Tus datos, tus fotos, tus intereses y tu "Sobre mí" |
+| **Cerca de ti** | Activar o desactivar el mapa y elegir tu zona |
+| **Apariencia** | El estilo predeterminado del chat: el color de tus burbujas y el fondo de las conversaciones |
+| **Seguridad** | Verificación en dos pasos, Bloqueados y Eliminar cuenta |
+| **Privacidad y normas** | El aviso de privacidad y las normas de comunidad |
+| **Cerrar sesión** | Sale de la cuenta en este dispositivo |
+
+### Verificación en dos pasos
 
 En **Perfil → Seguridad**:
 
@@ -89,17 +155,31 @@ En **Perfil → Seguridad**:
 3. Escribe el código de 6 dígitos para confirmar.
 4. Guarda los **códigos de respaldo**: cada uno sirve una vez si pierdes el celular.
 
-Para cerrar sesión: **Perfil → Cerrar sesión**.
+Desde la misma pantalla puedes generar códigos nuevos o desactivarla.
 
-## 8. Panel de administración (staff)
+### Eliminar la cuenta
 
-Las cuentas de staff no tienen perfil social: al entrar ven el panel.
+**[Nuevo]** En **Perfil → Seguridad → Eliminar cuenta**, la app explica qué se borra: tu perfil, tus fotos, tus matches con sus chats y tu lugar en los grupos. **No se puede deshacer.** Escribe tu contraseña para confirmar. Si es correcta, la sesión se cierra y ves "Cuenta eliminada". Si no, la app dice "La contraseña no es correcta." y puedes intentarlo de nuevo.
 
-| Rol | Qué puede hacer |
-| --- | --- |
-| **Moderador** | Revisar los grupos pendientes de su universidad (aprobar o rechazar con motivo) y crear grupos oficiales |
-| **Administrador** | Lo mismo para todas las universidades, y además crear y desactivar cuentas de staff |
+## 9. Panel de administración (staff)
+
+Las cuentas de staff no tienen perfil social ni hacen videollamadas: al entrar ven el panel.
+
+| Sección | Moderador | Administrador |
+| --- | --- | --- |
+| **Grupos** | Aprueba o rechaza, con motivo, los grupos pendientes de su universidad, y crea grupos oficiales con portada | Lo mismo, en todas las universidades |
+| **[Nuevo]** **Reportes** | Revisa los reportes de estudiantes de su universidad. Los resuelve, y en el mismo paso puede suspender la cuenta reportada, o los descarta | Lo mismo, en todas las universidades |
+| **[Nuevo]** **Usuarios** | Consulta a los estudiantes de su universidad y cuántos reportes tienen. Para suspender una cuenta elige el reporte pendiente que lo justifica | Consulta todas las cuentas. Suspende con motivo y la suspensión cierra las sesiones activas |
+| **Staff** | — | Crea y desactiva cuentas de moderador y administrador |
+| **Cuenta** | Su correo, su rol, su alcance y Cerrar sesión | Lo mismo |
+
+**[Nuevo]** En Reportes se filtra por estado (pendientes, resueltos, descartados) y por motivo. En Usuarios, por estado y rol, y se ordena por nombre, por más reportados o por más recientes. Una cuenta suspendida no puede iniciar sesión hasta que la reactiven.
 
 ## Lo que todavía no está en la app
 
-La API ya lo tiene, pero la app aún no trae estas pantallas: ver y cerrar las **sesiones abiertas** en otros dispositivos, recuperar la contraseña **por SMS**, **bloquear y reportar** a alguien (T-22), **eliminar la cuenta** desde Ajustes (T-38) y la revisión de **reportes** y **usuarios** en el panel (T-44). Ver [Rúbrica de la Unidad 3](/docs/project/unit-3#3-y-5-integración-de-la-app-con-la-api).
+**[Nuevo]** La API ya lo tiene, pero la app aún no trae estas pantallas:
+
+- **Sesiones abiertas:** ver y cerrar las sesiones en otros dispositivos.
+- **Recuperar la contraseña por SMS:** la app solo ofrece el enlace por correo.
+
+Ver [Rúbrica de la Unidad 3](/docs/project/unit-3#3-y-5-integración-de-la-app-con-la-api).
