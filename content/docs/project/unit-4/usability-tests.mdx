@@ -5,8 +5,9 @@ description: "Guion, tareas, cuestionario SUS y hoja de registro para las sesion
 
 **[Nuevo]** Esta página cubre la tarea **T-25** y el requisito **RNF-04**: un usuario nuevo completa el registro, su primer match y el envío de un mensaje sin ayuda, y la app obtiene un puntaje SUS de **70 o más**.
 
-<Callout title="Estado al 30 de noviembre">
+<Callout title="Estado al 1 de diciembre">
 - **Hechas:** la evaluación heurística, la auditoría de accesibilidad (WCAG 2.2 AA), la prueba responsiva, el recorrido cognitivo de las 8 tareas y la medición de pasos. Sus resultados están en esta página.
+- **Corregidos:** los hallazgos H-01 a H-08, el 1 de diciembre en la app ([Frontend #47](https://github.com/reyes200205/Frontend-Kampus/pull/47), #48 y #49). Solo queda H-09, la recuperación por SMS, que pasa a fase 2.
 - **Lista para aplicar:** la prueba remota sin moderador, una página que cada compañero abre en su celular y que calcula su SUS.
 - **Pendiente:** las sesiones con estudiantes. Sin ellas no hay puntaje SUS: la tabla de resultados se llena con las respuestas reales.
 </Callout>
@@ -179,6 +180,21 @@ Se hizo el **30 de noviembre** con las 10 heurísticas de Nielsen. Una evaluaci�
 | H-08 | Accesibilidad | El botón "Mostrar contraseña" mide 18 × 18 px; WCAG 2.2 pide al menos 24 × 24 para un objetivo táctil. | 1 | Darle un área táctil más grande con `hitSlop` o con relleno. |
 | H-09 | Flexibilidad | La API permite recuperar la contraseña por SMS, pero la app no tiene esa pantalla. (Sesiones activas, que también faltaba, llegó a la app el 30 nov con el Frontend #45.) | 1 | Dejarlo para la siguiente versión. Está anotado en el [manual de usuario](/docs/project/unit-4/user-manual#lo-que-todavía-no-está-en-la-app). |
 
+### Cómo se corrigieron
+
+**[Nuevo]** El equipo de app corrigió los ocho primeros el 1 de diciembre ([Frontend #47](https://github.com/reyes200205/Frontend-Kampus/pull/47) y #48). H-02 y H-06 se comprobaron en `app.kodev.online` ese mismo día; los demás, en el código y la descripción del PR.
+
+| ID | Corrección |
+| --- | --- |
+| H-01 | Bajo el campo de contraseña se ven las tres reglas de la API. Cada una se marca en verde al cumplirse, y se revisan antes de enviar el registro. La pantalla de contraseña nueva usa las mismas reglas. |
+| H-02 | `vercel.json` con `cleanUrls` y rewrites de las rutas dinámicas: `/chats`, `/profile`, `/legal/privacy` y `/chat/5` responden `200` al abrirlos directo (DEF-42). |
+| H-03 | El ejemplo dice `matricula@uttcampus.edu.mx`, y el registro lista los dominios aceptados (DEF-40). |
+| H-04 | El perfil completo de Descubrir y de Cerca tiene "Reportar a …", con el mismo diálogo de reporte. |
+| H-05 | El botón del aviso de match dice "Enviar mensaje" y abre la conversación. La tarea 4 baja de 4 a 2 toques. |
+| H-06 | La página declara `lang="es"`, y cada pantalla pone su título en la pestaña ("Chats · Kampus"). Al principio la web salió en blanco por la plantilla de `+html.tsx` (DEF-51), y se corrigió el mismo día en el #49. |
+| H-07 | En Seguridad, la sección se llama **Bloqueos** y la fila **Personas bloqueadas**. |
+| H-08 | El botón "Mostrar contraseña" mide 44 × 44 px. |
+
 ### Lo que ya cumple
 
 - **Visibilidad del estado:** el perfil por pasos muestra "Paso 1 de 6" con una barra de avance. Cuando una pantalla principal (Descubrir, Chats, Perfil o Seguridad) no puede cargar, lo dice y ofrece **Reintentar**.
@@ -247,8 +263,9 @@ Con el arreglo de H-05, la tarea 4 bajaría de 4 a 2 toques, porque el botón de
 
 ## Qué observar en las sesiones
 
-- **H-01 y H-03 en la tarea 1:** cuántas personas fallan el registro por la contraseña o por copiar el dominio del ejemplo.
-- **H-05 en la tarea 4:** si buscan un botón para escribir en el aviso de match.
-- **H-04 en la tarea 6:** cuánto tardan en descubrir que el encabezado del chat se toca.
-- **H-07 en la tarea 7:** dónde buscan primero a los bloqueados.
-- **H-02 en cualquier tarea:** si alguien recarga la página y le sale el 404.
+**[Nuevo]** Con los hallazgos corregidos, las sesiones sirven para comprobar que las correcciones funcionan con usuarios reales:
+
+- **H-01 y H-03 en la tarea 1:** si las reglas de la contraseña evitan que el registro falle.
+- **H-05 en la tarea 4:** si usan el botón "Enviar mensaje" del aviso de match.
+- **H-04 en la tarea 6:** si reportan desde el chat o desde el perfil de Descubrir, y cuánto tardan.
+- **H-07 en la tarea 7:** si encuentran "Personas bloqueadas" en Seguridad.

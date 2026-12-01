@@ -23,9 +23,9 @@ description: "Cada defecto encontrado con su severidad, cómo se reproducía, su
 
 | Estado | Crítica | Alta | Media | Baja | Total |
 | --- | :---: | :---: | :---: | :---: | :---: |
-| Cerrado | 5 | 10 | 19 | 6 | **40** |
+| Cerrado | 5 | 12 | 23 | 8 | **48** |
 | En revisión | — | — | — | — | **0** |
-| Abierto | — | — | 1 | 1 | **2** |
+| Abierto | — | — | 1 | 2 | **3** |
 
 Los cinco críticos se encontraron en la revisión o en una prueba **antes de llegar a usuarios reales**, y los cinco tienen hoy una prueba automática que los detecta.
 
@@ -72,9 +72,18 @@ Los cinco críticos se encontraron en la revisión o en una prueba **antes de ll
 | DEF-37 | 17 y 20 nov | GitHub borraba la aprobación de un PR en cuanto se daba | Aprobar un PR atrasado respecto a `develop` | Media | Cerrado | Backend #66 y #76 |
 | DEF-38 | 19 nov | Cada código por SMS se cobraba como dos mensajes | Pedir un código de recuperación por SMS | Media | Cerrado | Backend #77 |
 | DEF-39 | 24 nov | Una ruta protegida respondía `500` si la petición no pedía JSON | `curl https://api.kodev.online/api/user` sin token ni `Accept` | Media | Cerrado | [Backend #80](https://github.com/WilbertDevMx/backend-kampus/pull/80), en producción desde la v0.4.0 (30 nov) |
-| DEF-40 | 27 nov | Los campos de correo de la app muestran de ejemplo `matricula@utt.edu.mx`, el dominio viejo de la UTT | Abrir Registro, Inicio de sesión u Olvidé mi contraseña | Baja | Abierto | Reportado al equipo de app. Seguía así el 30 nov; ver H-03 en [Pruebas de usabilidad](/docs/project/unit-4/usability-tests#hallazgos) |
+| DEF-40 | 27 nov | Los campos de correo de la app muestran de ejemplo `matricula@utt.edu.mx`, el dominio viejo de la UTT | Abrir Registro, Inicio de sesión u Olvidé mi contraseña | Baja | Cerrado | [Frontend #47](https://github.com/reyes200205/Frontend-Kampus/pull/47) y #48, en `app.kodev.online` desde el 1 dic: el ejemplo es `matricula@uttcampus.edu.mx` y el registro lista los dominios. Ver H-03 en [Pruebas de usabilidad](/docs/project/unit-4/usability-tests#hallazgos) |
 | DEF-41 | 27 nov | CI en rojo en todos los PR por cinco avisos de seguridad de Symfony del 25 nov | Correr la CI de cualquier PR del backend | Media | Cerrado | [Backend #87](https://github.com/WilbertDevMx/backend-kampus/pull/87), fusionado el 27 nov |
-| DEF-42 | 30 nov | La web responde 404 de Vercel al recargar Chats, Grupos o Perfil, o al abrir directo un enlace como el del aviso de privacidad | Abrir `https://app.kodev.online/chats` o recargar estando en Perfil | Media | Abierto | Reportado al equipo de app: falta `cleanUrls` en un `vercel.json`. Ver H-02 en [Pruebas de usabilidad](/docs/project/unit-4/usability-tests#hallazgos) |
+| DEF-42 | 30 nov | La web responde 404 de Vercel al recargar Chats, Grupos o Perfil, o al abrir directo un enlace como el del aviso de privacidad | Abrir `https://app.kodev.online/chats` o recargar estando en Perfil | Media | Cerrado | [Frontend #47](https://github.com/reyes200205/Frontend-Kampus/pull/47) y #48, en `app.kodev.online` desde el 1 dic: `vercel.json` con `cleanUrls` y rewrites de las rutas dinámicas (`/chat/:id`, `/groups/:id`…). Se confirma al desplegar. Ver H-02 en [Pruebas de usabilidad](/docs/project/unit-4/usability-tests#hallazgos) |
+| DEF-43 | 29 nov | Crear un grupo oficial respondía `validation.exists`: la app tenía fijos ids de universidades que no existían | Crear un grupo oficial desde el panel | Alta | Cerrado | [Backend #89](https://github.com/WilbertDevMx/backend-kampus/pull/89) y [Frontend #36](https://github.com/reyes200205/Frontend-Kampus/pull/36) |
+| DEF-44 | 29 nov | La portada de un grupo no se subía (`503`) y la app no mostraba el error | Crear un grupo con portada en local | Media | Cerrado | [Backend #90](https://github.com/WilbertDevMx/backend-kampus/pull/90) y [Frontend #37](https://github.com/reyes200205/Frontend-Kampus/pull/37) |
+| DEF-45 | 29 nov | El selector de fecha tenía un botón dentro de otro y React marcaba error de hidratación | Abrir Publicar actividad en web | Baja | Cerrado | [Frontend #38](https://github.com/reyes200205/Frontend-Kampus/pull/38) |
+| DEF-46 | 30 nov | El registro no guardaba cuándo se aceptaron el aviso de privacidad y las normas (RF-04) | Registrarse y revisar `privacy_accepted_at` en la base | Media | Cerrado | [Frontend #43](https://github.com/reyes200205/Frontend-Kampus/pull/43) |
+| DEF-47 | 30 nov | El correo de verificación llega en inglés ("Verify your email address") | Registrarse y abrir el correo | Baja | Abierto | Falta traducir la notificación de verificación en el backend |
+| DEF-48 | 30 nov | "Reenviar correo" en la pantalla de verificación no hace nada | Registrarse y tocar Reenviar correo | Media | Abierto | La app tiene el botón con un `TODO` y la API no tiene la ruta para reenviar |
+| DEF-49 | 30 nov | En el registro, los mensajes de error no se borran al corregir el campo, solo al volver a enviar | Enviar el registro vacío y luego llenar los campos | Baja | Abierto | Reportado al equipo de app |
+| DEF-50 | 30 nov | El servidor de pruebas dejó de actualizarse con lo nuevo de `develop` desde el 27 nov | Fusionar un PR en `develop` y revisar `journalctl -u kampus-deploy`: "Ya hay una actualización en curso" | Media | Cerrado | En el servidor, los scripts esperan el candado (`flock -w 900`) en vez de rendirse ([Errores resueltos](/docs/project/bug-log#el-servidor-de-pruebas-dejó-de-actualizarse-27--30-nov)) |
+| DEF-51 | 1 dic | La web salía en blanco después de agregar `+html.tsx` | Abrir `https://app.kodev.online` con el Frontend #48 fusionado | Alta | Cerrado | [Frontend #49](https://github.com/reyes200205/Frontend-Kampus/pull/49), el mismo día |
 
 ## Seguimiento
 

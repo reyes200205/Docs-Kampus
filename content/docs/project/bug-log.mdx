@@ -53,6 +53,16 @@ description: "Registro de los errores que han salido en el proyecto: qué pasaba
 | **[Nuevo]** 19 nov | Cada código por SMS se cobraba como dos mensajes | SMS | Backend #77 |
 | **[Nuevo]** 24 nov | Una ruta protegida respondía `500` si la petición no pedía JSON | Backend | Backend #80 |
 | **[Nuevo]** 27 nov | CI en rojo por los avisos de seguridad de Symfony del 25 nov | CI | Backend #87 |
+| **[Nuevo]** 29 nov | Reportes y Usuarios del panel abrían una pantalla que no existía | Frontend | Frontend #35 |
+| **[Nuevo]** 29 nov | Crear un grupo oficial respondía `validation.exists` en inglés | Panel | Backend #89 y Frontend #36 |
+| **[Nuevo]** 29 nov | La portada de un grupo no se subía (`503`) y la app no avisaba | Imágenes | Backend #90 y Frontend #37 |
+| **[Nuevo]** 29 nov | Las pruebas del backend fallaban con un `.env` local que usa el disco `local` | Entorno local | Backend #90 |
+| **[Nuevo]** 29 nov | El selector de fecha tenía un botón dentro de otro y daba error en web | Frontend | Frontend #38 |
+| **[Nuevo]** 30 nov | El registro no guardaba cuándo se aceptaron el aviso y las normas | Privacidad | Frontend #43 |
+| **[Nuevo]** 30 nov | Recargar una pantalla o abrir un enlace directo daba 404 en Vercel | Despliegue | Frontend #47 y #48 |
+| **[Nuevo]** 30 nov | El ejemplo del correo mostraba el dominio viejo de la UTT | Frontend | Frontend #47 y #48 |
+| **[Nuevo]** 27 – 30 nov | El servidor de pruebas dejó de actualizarse con lo nuevo de `develop` | Despliegue | Servidor (script de actualización) |
+| **[Nuevo]** 1 dic | La web salía en blanco después de agregar `+html.tsx` | Frontend | Frontend #49 |
 
 ## Seguridad y privacidad
 
@@ -239,6 +249,14 @@ Salieron juntos, al revisar qué pasa cuando alguien sube una foto de más de 5 
 - **Para que no vuelva:** así está en los pasos de [Desplegar](/docs/backend/deployment#desplegar) y en el script de la actualización automática.
 - **Dónde:** entorno de pruebas.
 
+### El servidor de pruebas dejó de actualizarse (27 – 30 nov)
+
+- **[Nuevo] Qué pasaba:** lo que se fusionaba en `develop` ya no llegaba al servidor de pruebas. Se quedó en el backend #84 (27 nov, 20:47) y no tomó del #89 al #93. Como `app.kodev.online` usa esa API, la info del match y la ubicación del chat fallaban en la app web. En la bitácora, cada 5 minutos salía "Ya hay una actualización en curso".
+- **Causa:** el script de pruebas y el de producción comparten el candado `/run/kampus-deploy.lock`, para no compilar los dos a la vez. Sus dos timers tienen la misma configuración, así que arrancan en el mismo segundo. Los scripts pedían el candado con `flock -n`, que se rinde si está ocupado: producción casi siempre llegaba primero y pruebas se salía sin actualizar.
+- **Solución:** los dos scripts esperan hasta 15 minutos a que se libere el candado (`flock -w 900`) en vez de rendirse. El 30 nov se lanzó a mano la actualización pendiente (`sudo systemctl start kampus-deploy.service`), y pruebas pasó al #93.
+- **Para que no vuelva:** si después de un merge pruebas no cambia, revisar `journalctl -u kampus-deploy`. Con la espera, el segundo script termina su turno en lugar de saltarlo.
+- **Dónde:** servidor (`/usr/local/bin/kampus-deploy` y `kampus-deploy-prod`), DEF-50.
+
 ## CI y dependencias
 
 ### Vulnerabilidades en dependencias (29 oct y 10 nov)
@@ -280,6 +298,31 @@ Salieron juntos, al revisar qué pasa cuando alguien sube una foto de más de 5 
 - **Fotos de más de 2 MB:** el PHP de una instalación local trae `upload_max_filesize = 2M` y `memory_limit = 128M`. Con `php artisan serve`, cualquier foto de más de 2 MB falla con "no se pudo subir", y una de 12 MP no cabe en memoria al reducirla. En producción son 6 MB y 256 MB. `ImageSanitizer` sube la memoria solo si hace falta, y [Instalación](/docs/backend/installation#límites-de-php-en-local) explica cómo subir los demás límites.
 - **Pruebas lentas:** con Xdebug en modo `coverage`, una consulta de la vista Cerca medía 2 s en lugar de 210 ms. Se corren con `XDEBUG_MODE=off`.
 
+## Panel e imágenes (29 nov)
+
+### Reportes y Usuarios llevaban a una pantalla que no existía
+
+- **[Nuevo] Qué pasaba:** en el panel, Reportes y Usuarios abrían una pantalla de "no encontrado".
+- **Causa:** las pantallas estaban en `src/components/management/` y no en `src/app/management/(panel)/`, así que Expo Router no las registraba como rutas. La CI no lo detectó porque el typecheck corre sin los tipos de rutas que genera Expo.
+- **Solución:** se movieron a `src/app/management/(panel)/reports.tsx` y `users.tsx`.
+- **Dónde:** Frontend #35 (T-57).
+
+### `validation.exists` al crear un grupo oficial
+
+- **[Nuevo] Qué pasaba:** al crear un grupo oficial desde el panel, la API respondía `{"university_id": ["validation.exists"]}`.
+- **Causa:** la app tenía fijos los ids de las universidades, y en la base eran otros. Además, `exists` no tenía traducción en `lang/es`, así que salía la clave en lugar del mensaje.
+- **Solución:** `GET /universities` devuelve el catálogo y la app lo usa en todos los selectores. `lang/es/validation.php` trae los mensajes en español.
+- **Para que no vuelva:** `UniversityApiTest` y el contrato OpenAPI.
+- **Dónde:** Backend #89 y Frontend #36 (T-58).
+
+### La portada del grupo no se subía y no había aviso
+
+- **[Nuevo] Qué pasaba:** al crear un grupo con portada, el grupo se creaba pero la imagen no, y la app no mostraba ningún error.
+- **Causa:** en el backend, `GROUP_IMAGES_DISK` y `CHAT_IMAGES_DISK` apuntaban por defecto a `s3` aunque el entorno usaba el disco de las fotos, y la subida respondía `503`. En la app, los avisos (`Toaster`) solo se dibujaban dentro del panel de staff, así que el estudiante nunca los veía.
+- **Solución:** los dos discos usan `PROFILE_PHOTOS_DISK` si no tienen uno propio, y `Toaster` se monta en la raíz de la app. Si la portada falla, la app lo dice.
+- **Para que no vuelva:** `phpunit.xml` fija los tres discos en `s3`, así un `.env` local con `local` ya no hace fallar las pruebas.
+- **Dónde:** Backend #90 y Frontend #37 (T-59).
+
 ## Frontend
 
 Los arregla el equipo de frontend. Se anotan aquí para tener el registro completo.
@@ -290,6 +333,14 @@ Los arregla el equipo de frontend. Se anotan aquí para tener el registro comple
 | 8 nov | La pantalla de zona no cabía en el celular y no tenía botón de regresar | `35eefaf` |
 | 8 nov | El nombre y el apellido no se guardaban con mayúscula en cada palabra | Frontend #13 |
 | 11 nov | La sesión se perdía al recargar, aunque el token siguiera vigente | Frontend #17 (`991bcca`) |
+| **[Nuevo]** 29 nov | Reportes y Usuarios del panel no eran rutas y abrían "no encontrado" | Frontend #35 |
+| **[Nuevo]** 29 nov | Los ids de las universidades estaban fijos y no coincidían con la base | Frontend #36 |
+| **[Nuevo]** 29 nov | Los avisos solo se veían en el panel de staff: el estudiante no veía errores ni confirmaciones | Frontend #37 |
+| **[Nuevo]** 29 nov | El selector de fecha tenía un botón dentro de otro (error de hidratación en web) | Frontend #38 |
+| **[Nuevo]** 30 nov | El registro validaba las casillas del aviso y las normas, pero no las mandaba a la API | Frontend #43 |
+| **[Nuevo]** 30 nov | Recargar Chats, Grupos o Perfil, o abrir un enlace directo, daba 404 en Vercel (DEF-42) | Frontend #47 y #48 |
+| **[Nuevo]** 30 nov | El ejemplo del correo mostraba `utt.edu.mx` en lugar de `uttcampus.edu.mx` (DEF-40) | Frontend #47 y #48 |
+| **[Nuevo]** 1 dic | La web salía en blanco después de agregar `+html.tsx` para poner `lang="es"`: la plantilla era la de versiones anteriores de Expo y no dibujaba los scripts de la app. Ahora usa `useServerDocumentContext()` (DEF-51). | Frontend #49 |
 
 ## Documentación
 

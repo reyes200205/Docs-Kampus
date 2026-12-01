@@ -1,53 +1,94 @@
 ---
 title: "Sprint 5 · Cierre"
-description: "25 nov – 1 dic 2026: lo que falta para la entrega final, quién lo tiene y los riesgos."
+description: "25 nov – 1 dic 2026: lo cerrado, lo que quedó pendiente para la entrega, el alcance que se agregó y los riesgos al cierre del proyecto."
 ---
 
-**[Nuevo]** **Objetivo:** interfaz de bloqueo, reporte y moderación; pantalla de Ajustes; prueba de carga; pruebas de usabilidad aplicadas; errores corregidos; documentación y entrega final.
+**Objetivo planeado:** interfaz de bloqueo, reporte y moderación; pantalla de Ajustes; prueba de carga; pruebas de usabilidad aplicadas; errores corregidos; documentación y entrega final.
 
-<Callout type="warn" title="En curso">
-  El sprint corre del miércoles 25 de noviembre al martes 1 de diciembre. La **Review final es el lunes 30 de noviembre** y la **entrega final, el martes 1 de diciembre**. Datos al viernes 27 de noviembre.
+<Callout type="info" title="[Nuevo] Cerrado">
+  El sprint corrió del miércoles 25 de noviembre al martes 1 de diciembre; la Review final fue el lunes 30 y la entrega final es el martes 1. Datos al **1 de diciembre de 2026**, tomados de Plane y de los PR fusionados en los tres repositorios. Las horas son las estimadas en la [tabla de tareas](/docs/project/unit-1/tasks), no horas registradas.
 </Callout>
 
-| Propias | Arrastradas del Sprint 4 | Total | Días hábiles |
-| :---: | :---: | :---: | :---: |
-| 57 h | 12 h (T-44) | **69 h** | 4 (25, 26, 27 y 30 nov) |
+## Resultado
 
-## Tareas
+| Planeado (propias + arrastradas) | Cerrado en Plane | Sin cerrar |
+| :---: | :---: | :---: |
+| 69 h | **56 h (81 %)** | 13 h (T-25 y T-39) |
 
-| Tarea | Responsable | Horas | Estado al 27 nov |
-| --- | --- | :---: | --- |
-| T-22 UI de bloqueo y reporte | Aless | 8 | Backlog. La API está desde el 5 nov (T-21). |
-| T-23 Aviso de privacidad, normas de comunidad y eliminación de cuenta | Wilbert (API) y Alejandro (textos y pantallas) | 6 | In Progress. La API está en `develop` ([backend #78](https://github.com/WilbertDevMx/backend-kampus/pull/78)); faltan los textos finales y las pantallas. |
-| T-25 Pruebas de usabilidad con estudiantes (guion, sesiones, SUS, informe) | Alejandro | 10 | Backlog. **[Nuevo]** Al 30 nov ya están el guion, las tareas, el cuestionario SUS y la evaluación heurística en [Pruebas de usabilidad](/docs/project/unit-4/usability-tests); faltan las sesiones. |
-| T-26 Documentación técnica (README, OpenAPI, manuales de despliegue y de usuario) | Alejandro | 10 | Backlog. Ya hay: el contrato OpenAPI (T-33), la guía de [despliegue](/docs/backend/deployment) y, **[Nuevo]** desde el 27 nov, el [manual de usuario](/docs/project/unit-4/user-manual) y la [Unidad 4](/docs/project/unit-4). |
-| T-27 Corrección de errores y ajustes finales | Todo el equipo | 16 | Backlog. Ver los defectos abiertos en [Registro de defectos](/docs/project/unit-4/defects). |
-| T-38 Pantalla de Ajustes: bloqueados, eliminar cuenta y cerrar sesión | Luis | 4 | Backlog |
-| T-39 Prueba de carga básica sobre descubrimiento y chat | Wilbert | 3 | Backlog |
-| T-44 Panel de administración en la app (arrastrada) | Aless (con Luis) | 12 | In Progress: faltan reportes y usuarios. |
+**[Nuevo]** **Se cumplió el objetivo, salvo las sesiones de usabilidad y la prueba de carga.** Bloqueo y reporte (T-22), Ajustes con eliminar cuenta (T-38) y el panel de reportes y usuarios (T-44) están en la app. La documentación (T-26) y la corrección de errores (T-27) se cerraron el 1 de diciembre, con la evidencia en el comentario de cada tarea en Plane. Quedan sin cerrar:
 
-## Carga por persona
+- **T-25 (usabilidad):** el guion, la prueba remota y las cinco evaluaciones sin usuarios están hechas, y sus 8 hallazgos ya se corrigieron en la app. Faltan las sesiones con estudiantes y el puntaje SUS.
+- **T-39 (prueba de carga):** no se hizo.
 
-| Persona | Tareas | Horas |
-| --- | --- | :---: |
-| Alejandro | T-25 y T-26, y T-23 con Wilbert | 20 h + T-23 (6 h) |
-| Aless | T-22 y T-44 (con Luis) | 20 h |
-| Luis | T-38 y apoyo en T-44 | 4 h + apoyo |
-| Wilbert | T-39 | 3 h |
-| Todos | T-27 | 16 h |
+Quedan tres defectos abiertos, ninguno bloqueante: el correo de verificación en inglés (DEF-47), "Reenviar correo" que no hace nada (DEF-48) y los errores del registro que no se borran al corregir (DEF-49).
 
-Con cuatro días hábiles, la carga de Alejandro y Aless no alcanza sin ayuda. Wilbert y Mario tienen la menor carga pendiente.
+Además:
 
-## Propuestas
+- El backend publicó la **v0.4.0** el 30 de noviembre ([backend #88](https://github.com/WilbertDevMx/backend-kampus/pull/88)) y la **v0.5.0** el 1 de diciembre ([backend #94](https://github.com/WilbertDevMx/backend-kampus/pull/94)). Producción y pruebas corren la misma versión.
+- Entraron al sprint ocho tareas que no estaban planeadas, y todas se cerraron (ver [Alcance agregado](#alcance-agregado-durante-el-sprint)).
+- El servidor de pruebas ya tiene **datos de demostración**: 67 estudiantes, la cuenta para presentar y 7 grupos con actividades. Antes solo existían en local.
 
-Son propuestas: si cambian el alcance, se aprueban y registran como indica la [sección 9.4](/docs/project/unit-1/methodology#94-cambios-de-alcance).
+## Tareas planeadas
 
-1. **Primero lo del MVP indispensable:** T-22 (bloqueo y reporte) y T-38 (Ajustes y eliminar cuenta). Sin ellas, el criterio de alineación con el MVP queda en Parcial ([Unidad 3](/docs/project/unit-3)).
-2. **Usabilidad corta (T-25):** una sola sesión con 5 estudiantes y el cuestionario SUS alcanza para el informe.
-3. **Revisar los PR abiertos** antes del 30 nov: backend #80 y #81, documentación #54 a #57 y el de las Unidades 3 y 4.
-4. **Publicar la v0.4.0 del backend** (`develop` a `main`) después de fusionar el #80 y el #81, para que producción tenga lo de los sprints 4 y 5 con la [lista de verificación](/docs/project/unit-4/release#lista-de-verificación).
-5. **Mover a fase 2** las pantallas de sesiones activas y de recuperación por SMS si no alcanzan: la API ya está y quedan documentadas.
+| Tarea | Responsable (Plane) | Horas | Estado al 1 dic | Evidencia |
+| --- | --- | :---: | --- | --- |
+| T-22 UI de bloqueo y reporte | Aless | 8 | **Done** (30 nov) | Frontend [#41](https://github.com/reyes200205/Frontend-Kampus/pull/41) y #42; backend #92 (info del match) |
+| T-23 Aviso de privacidad, normas de comunidad y eliminación de cuenta | Wilbert (API) y Alejandro (pantallas) | 6 | **Done** (1 dic) | Backend #78 (Sprint 4); Frontend [#43](https://github.com/reyes200205/Frontend-Kampus/pull/43) |
+| T-38 Pantalla de Ajustes: bloqueados, eliminar cuenta y cerrar sesión | Luis | 4 | **Done** (1 dic) | Frontend #42 y #43 (Bloqueados y Eliminar cuenta en Seguridad) |
+| T-44 Panel de administración en la app (arrastrada) | Aless (con Luis) | 12 | **Done** (1 dic) | Frontend #35 (Reportes y Usuarios), #39 (portada de grupo oficial) y #46 (eliminar la cuenta de un estudiante) |
+| T-25 Pruebas de usabilidad con estudiantes | Alejandro | 10 | Backlog: faltan las sesiones | [Pruebas de usabilidad](/docs/project/unit-4/usability-tests) (Docs #60) |
+| T-26 Documentación técnica y manual de usuario | Alejandro | 10 | **Done** (1 dic) | Docs #58, #60, #62, #64, #66, #67 y #68 |
+| T-27 Corrección de errores y ajustes finales | Todo el equipo | 16 | **Done** (1 dic) | Frontend #47 a #49; backend #80, #87 y #90; [Registro de defectos](/docs/project/unit-4/defects) |
+| T-39 Prueba de carga básica sobre descubrimiento y chat | Wilbert | 3 | Backlog, sin empezar | — |
 
-## Riesgos
+## Alcance agregado durante el sprint
 
-Los puntajes vienen del [cierre del Sprint 4](/docs/project/sprints/sprint-4#riesgos-al-cierre-del-sprint-4). Los que más pesan en esta semana: **R16** entregar sin las pruebas de usabilidad (16), **R14** la app no alcanza al backend (12), **R13** cambio de alcance (12), **R15** PR revisados por lotes (12) y **R3** uso indebido sin moderación (10).
+| Tarea | Responsable (Plane) | Horas | Estado | Evidencia |
+| --- | --- | :---: | --- | --- |
+| T-32 Mensaje de ubicación en el chat | Mario (API) y Luis (UI) | 10 | **Done** (1 dic) | Backend #93; Frontend #44. Se había pasado a fase 2 y regresó. |
+| T-46 Pantalla de Sesiones activas | — | — | Fusionada (1 dic) | Frontend #45. La API de T-46 se cerró en el Sprint 3; la pantalla no tenía tarea propia. |
+| T-57 Rutas de Reportes y Usuarios en el panel | Alejandro | — | **Done** (29 nov) | Frontend #35 |
+| T-58 Catálogo de universidades desde la API y mensajes en español | Alejandro | — | **Done** (29 nov) | Backend #89; Frontend #36 |
+| T-59 Avisos invisibles y portada de grupo que no se subía en local | Alejandro | — | **Done** (29 nov) | Backend #90; Frontend #37 |
+| T-60 Selectores de fecha y hora | Alejandro | — | **Done** (29 nov) | Frontend #38 |
+| T-61 Portada al crear un grupo oficial | Alejandro | — | **Done** (29 nov) | Backend #91; Frontend #39 |
+| T-62 Quitar el nombre del perfil por pasos | Alejandro | — | **Done** (30 nov) | Frontend #40 |
+
+T-57 a T-62 entraron sin estimar, igual que T-50 a T-56 en el Sprint 4. Tampoco se registraron como cambio de alcance ([sección 9.4](/docs/project/unit-1/methodology#94-cambios-de-alcance)).
+
+Fuera de las tareas también se fusionaron en el backend: las pruebas de inyección SQL y XSS (#86), el `401` en JSON sin el encabezado `Accept` (#80), `AWS_ROOT` para separar los archivos de cada entorno (#81) y la actualización de Symfony por los avisos del 25 de noviembre (#87).
+
+## Carga real por persona
+
+| Persona | Qué cerró en el sprint |
+| --- | --- |
+| Alejandro | T-57 a T-62, las pantallas de T-23, la revisión y aprobación de los PR del backend, y la publicación de la app web |
+| Aless | T-22 y T-44 |
+| Luis | T-38 y la interfaz de T-32 |
+| Mario | La API de T-32 |
+| Wilbert | Las releases v0.4.0 y v0.5.0, los PR del backend #80, #81, #86 y #87, los servidores (datos de demostración, grupos y actualización automática) y la documentación de las Unidades 3 y 4, el manual y las pruebas de usabilidad. T-39 quedó pendiente. |
+
+En GitHub, casi todos los PR de la app y los del backend de T-22, T-32 y T-58 a T-61 se abrieron desde la cuenta de Alejandro. El responsable de cada tarea es el que tiene asignado en Plane.
+
+## Propuestas del Planning y qué pasó
+
+| Propuesta (27 nov) | Qué pasó |
+| --- | --- |
+| Primero lo del MVP indispensable: T-22 y T-38 | **Hecho.** Las dos están en la app desde el 30 nov y el 1 dic. |
+| Usabilidad corta: una sesión con 5 estudiantes y el SUS | **A medias.** El guion, la prueba remota y las evaluaciones sin usuarios están hechas, y se corrigieron sus 8 hallazgos. Las sesiones no se hicieron. |
+| Revisar los PR abiertos antes del 30 nov | **Hecho.** Backend #80, #81, #86 y #87, y documentación #54 a #58, se fusionaron el 27 nov. |
+| Publicar la v0.4.0 del backend | **Hecho**, el 30 nov. Y la v0.5.0, el 1 dic. |
+| Mover a fase 2 las pantallas de sesiones y de recuperación por SMS | **Sesiones activas sí llegó** a la app (Frontend #45). **La recuperación por SMS pasa a fase 2.** |
+
+## Riesgos al cierre del proyecto
+
+Puntaje = probabilidad × impacto, con la misma escala del [análisis de riesgos](/docs/project/unit-1/risks). Como el proyecto termina, la columna "Ahora" es el riesgo que queda para una fase 2.
+
+| Riesgo | Al cierre del Sprint 4 | Ahora | Por qué cambia | Mitigación |
+| --- | :---: | :---: | --- | --- |
+| **R16** Entregar sin las pruebas de usabilidad | 4 × 4 = 16 | 4 × 3 = **12** | Las sesiones con estudiantes no se hicieron. Baja el impacto porque hay cinco evaluaciones sin usuarios y sus hallazgos ya se corrigieron. | Aplicar la [prueba remota](/docs/project/unit-4/usability-tests#prueba-remota-sin-moderador) con 5 compañeros y anotar el SUS. |
+| **R14** La app no alcanza al backend | 3 × 4 = 12 | 1 × 3 = **3** | Solo falta la pantalla de recuperación por SMS. | Fase 2. |
+| **R3** Uso indebido sin moderación | 2 × 5 = 10 | 1 × 5 = **5** | Ya se puede reportar y bloquear desde la app, y el panel revisa reportes y suspende cuentas. | Ninguna nueva. |
+| **R15** PR revisados por lotes | 4 × 3 = 12 | 4 × 3 = **12** | Entre el 29 nov y el 1 dic se fusionaron 16 PR de la app. La documentación y la app no exigen aprobación en GitHub, y solo el 5 % y el 35 % de sus PR la tuvieron. | Subir a 1 aprobación las reglas de esos dos repositorios ([Flujo de Git](/docs/development/git-workflow), Docs #67). |
+| **R13** Cambio de alcance a mitad del proyecto | 4 × 3 = 12 | 2 × 3 = **6** | Entraron T-57 a T-62 sin estimar y regresó T-32. Se absorbieron, y ya no quedan sprints. | En una fase 2, registrar cada tarea nueva con sus horas. |
+| **R17** Perder datos de producción | 2 × 4 = 8 | 2 × 4 = **8** | Hubo respaldo manual antes de la v0.4.0 y de la v0.5.0, pero todavía no es automático. | Programar el `pg_dump` con `cron` cuando entren usuarios reales. |
